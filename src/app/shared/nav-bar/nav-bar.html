@@ -1,0 +1,52 @@
+<nav class="sticky top-0 z-50 bg-neutral-900 text-neutral-100 shadow-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+    <a
+      routerLink="/"
+      class="shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight hover:text-amber-400"
+    >
+      Shafi Ul Hassan
+    </a>
+
+    <button
+      type="button"
+      class="rounded p-2 hover:bg-neutral-800 md:hidden"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="block h-0.5 w-6 bg-neutral-100 mb-1"></span>
+      <span class="block h-0.5 w-6 bg-neutral-100 mb-1"></span>
+      <span class="block h-0.5 w-6 bg-neutral-100"></span>
+    </button>
+
+    <ul class="hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="bg-neutral-800 text-amber-400"
+            class="block whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium hover:text-amber-400"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+
+  @if (isMenuOpen()) {
+    <ul class="flex flex-col gap-1 border-t border-neutral-800 px-4 py-3 md:hidden">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="bg-neutral-800 text-amber-400"
+            (click)="closeMenu()"
+            class="block rounded px-3 py-2 text-sm font-medium hover:text-amber-400"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</nav>

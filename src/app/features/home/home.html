@@ -1,1 +1,257 @@
-<p>home works!</p>
+<ng-template #deskIcon let-icon="icon">
+  @switch (icon) {
+    @case ('book') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <rect x="14" y="10" width="36" height="44" rx="3" fill="#7c4a2d" stroke="currentColor" stroke-width="2" />
+        <rect x="14" y="10" width="8" height="44" rx="2" fill="#5c3620" />
+        <line x1="26" y1="20" x2="44" y2="20" stroke="#d8b98c" stroke-width="1.5" />
+        <line x1="26" y1="26" x2="44" y2="26" stroke="#d8b98c" stroke-width="1.5" />
+        <line x1="26" y1="32" x2="38" y2="32" stroke="#d8b98c" stroke-width="1.5" />
+      </svg>
+    }
+    @case ('laptop') {
+      <svg viewBox="0 0 64 64" class="h-14 w-14">
+        <rect x="12" y="14" width="40" height="26" rx="2" fill="#2b2b2b" stroke="currentColor" stroke-width="2" />
+        <rect x="16" y="18" width="32" height="18" fill="#0f172a" />
+        <path d="M20 24 L26 30 L20 36" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="30" y1="36" x2="40" y2="36" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+        <path d="M6 44 L58 44 L52 50 L12 50 Z" fill="#3f3f3f" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    }
+    @case ('resume') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M16 8 H40 L48 16 V56 H16 Z" fill="#f8fafc" stroke="currentColor" stroke-width="2" />
+        <path d="M40 8 V16 H48 Z" fill="#cbd5e1" />
+        <line x1="21" y1="26" x2="43" y2="26" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="32" x2="43" y2="32" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="38" x2="37" y2="38" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="46" x2="43" y2="46" stroke="#94a3b8" stroke-width="2" />
+      </svg>
+    }
+    @case ('mug') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M16 22 H42 V44 Q42 52 34 52 H24 Q16 52 16 44 Z" fill="#f8fafc" stroke="currentColor" stroke-width="2" />
+        <path d="M42 28 H48 Q52 28 52 34 Q52 40 48 40 H42" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M20 16 Q22 12 20 8" stroke="#c4b5a5" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M28 16 Q30 12 28 8" stroke="#c4b5a5" stroke-width="2" fill="none" stroke-linecap="round" />
+      </svg>
+    }
+    @case ('pen-cup') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M16 26 H48 L44 52 H20 Z" fill="#57534e" stroke="currentColor" stroke-width="2" />
+        <line x1="24" y1="10" x2="26" y2="28" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+        <line x1="32" y1="6" x2="32" y2="28" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+        <line x1="40" y1="12" x2="38" y2="28" stroke="#34d399" stroke-width="3" stroke-linecap="round" />
+      </svg>
+    }
+    @case ('frame-cert') {
+      <svg viewBox="0 0 64 64" class="h-12 w-12">
+        <rect x="8" y="8" width="48" height="36" rx="1" fill="#78350f" stroke="currentColor" stroke-width="2" />
+        <rect x="14" y="14" width="36" height="24" fill="#fefce8" />
+        <circle cx="32" cy="26" r="6" fill="#dc2626" />
+        <path d="M28 31 L26 42 L32 38 L38 42 L36 31" fill="#dc2626" />
+      </svg>
+    }
+    @case ('frame-diploma') {
+      <svg viewBox="0 0 64 64" class="h-12 w-12">
+        <rect x="8" y="8" width="48" height="36" rx="1" fill="#44403c" stroke="currentColor" stroke-width="2" />
+        <rect x="14" y="14" width="36" height="24" fill="#fefce8" />
+        <rect x="20" y="19" width="24" height="14" rx="7" fill="#fde68a" stroke="#ca8a04" stroke-width="1.5" />
+        <line x1="24" y1="26" x2="40" y2="26" stroke="#92400e" stroke-width="1.5" />
+      </svg>
+    }
+    @case ('card-box') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M10 30 L54 30 L50 54 H14 Z" fill="#5b3a29" stroke="currentColor" stroke-width="2" />
+        <rect x="24" y="14" width="20" height="20" rx="1" fill="#f8fafc" stroke="currentColor" stroke-width="1.5" transform="rotate(-6 34 24)" />
+        <rect x="20" y="18" width="20" height="20" rx="1" fill="#f1f5f9" stroke="currentColor" stroke-width="1.5" transform="rotate(4 30 28)" />
+      </svg>
+    }
+    @case ('envelope') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <rect x="8" y="16" width="48" height="34" rx="2" fill="#f8fafc" stroke="currentColor" stroke-width="2" />
+        <path d="M8 18 L32 38 L56 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    }
+    @case ('controller') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M16 24 H48 Q56 24 56 34 V40 Q56 48 48 48 Q42 48 40 42 H24 Q22 48 16 48 Q8 48 8 40 V34 Q8 24 16 24 Z"
+          fill="#374151"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <line x1="18" y1="34" x2="18" y2="42" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="14" y1="38" x2="22" y2="38" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="42" cy="33" r="2.5" fill="#f87171" />
+        <circle cx="48" cy="39" r="2.5" fill="#34d399" />
+      </svg>
+    }
+    @case ('sticky-note') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M12 12 H52 V44 L44 52 H12 Z" fill="#fde047" stroke="currentColor" stroke-width="2" />
+        <path d="M44 44 H52 L44 52 Z" fill="#facc15" />
+        <line x1="18" y1="22" x2="44" y2="22" stroke="#a16207" stroke-width="2" />
+        <line x1="18" y1="30" x2="44" y2="30" stroke="#a16207" stroke-width="2" />
+        <line x1="18" y1="38" x2="34" y2="38" stroke="#a16207" stroke-width="2" />
+      </svg>
+    }
+  }
+</ng-template>
+
+<!-- Desktop: an isometric room corner, desk and chair facing the viewer -->
+<section class="hidden bg-[#f2d9bd] text-[#5c3a24] md:flex md:min-h-screen md:flex-col">
+  <div class="px-8 pb-2 pt-8 text-center">
+    <h1 class="text-2xl font-semibold tracking-tight">Shafi Ul Hassan</h1>
+    <p class="mt-1 text-sm text-[#8a5a34]">Click around the room to explore, hover to see what's what</p>
+  </div>
+
+  <div class="flex flex-1 items-center justify-center overflow-hidden p-4">
+  <div class="relative aspect-[16/9] w-full max-h-full">
+    <svg
+      class="absolute inset-0 h-full w-full"
+      viewBox="0 0 1600 900"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f6e2c8" />
+          <stop offset="100%" stop-color="#e7b98d" />
+        </linearGradient>
+        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Ambient background -->
+      <rect x="0" y="0" width="1600" height="900" fill="url(#bgGradient)" />
+
+      <!-- Left wall -->
+      <polygon points="800,300 350,500 350,220 800,20" fill="#e0ab84" />
+      <!-- Right wall (slightly deeper tone, turned from the light) -->
+      <polygon points="800,300 1250,500 1250,220 800,20" fill="#cf9873" />
+
+      <!-- Wall paneling detail -->
+      <line x1="665" y1="360" x2="665" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+      <line x1="530" y1="420" x2="530" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+      <line x1="935" y1="360" x2="935" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+      <line x1="1070" y1="420" x2="1070" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+
+      <!-- Picture rail -->
+      <line x1="800" y1="60" x2="350" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
+      <line x1="800" y1="60" x2="1250" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
+
+      <!-- Corner seam -->
+      <line x1="800" y1="20" x2="800" y2="300" stroke="#8a5a34" stroke-opacity="0.35" stroke-width="3" />
+
+      <!-- Wall lamp, purely decorative -->
+      <circle cx="700" cy="330" r="150" fill="url(#lampGlow)" />
+      <path d="M700 210 Q720 240 700 270" stroke="#5c3a24" stroke-width="4" fill="none" stroke-linecap="round" />
+      <path d="M686 270 L714 270 L706 292 L694 292 Z" fill="#fde68a" stroke="#5c3a24" stroke-width="2" />
+      <circle cx="700" cy="208" r="5" fill="#5c3a24" />
+
+      <!-- Floor -->
+      <polygon points="800,300 1250,500 800,700 350,500" fill="#c98a52" />
+
+      <!-- Floor plank seams -->
+      <line x1="620" y1="410" x2="1070" y2="610" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
+      <line x1="980" y1="410" x2="530" y2="610" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
+      <line x1="800" y1="480" x2="500" y2="640" stroke="#8a5a34" stroke-opacity="0.12" stroke-width="2" />
+      <line x1="800" y1="480" x2="1100" y2="640" stroke="#8a5a34" stroke-opacity="0.12" stroke-width="2" />
+
+      <!-- Decorative floor plant, front-left -->
+      <path d="M330 660 H400 L390 720 H340 Z" fill="#b45309" stroke="#5c3a24" stroke-width="2" />
+      <path
+        d="M365 660 C 365 630 335 620 320 590 C 350 595 370 615 368 635 C 372 610 405 595 420 578 C 415 615 385 630 365 660 Z"
+        fill="#4d9a5c"
+        stroke="#2f6b3c"
+        stroke-width="1.5"
+      />
+
+      <!-- Desk side faces -->
+      <polygon points="642.5,480 800,550 800,680 642.5,630" fill="#6b4426" />
+      <polygon points="800,550 957.5,480 957.5,630 800,680" fill="#5a3820" />
+
+      <!-- Chair (simplified, in front-left of the desk) -->
+      <line x1="539" y1="606" x2="539" y2="696" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
+      <line x1="701" y1="606" x2="701" y2="696" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
+      <line x1="620" y1="642" x2="620" y2="732" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
+      <rect x="585" y="410" width="70" height="160" rx="12" fill="#b45f4d" stroke="#7a3a2c" stroke-width="2" />
+      <polygon points="620,570 701,606 620,642 539,606" fill="#c56a56" stroke="#7a3a2c" stroke-width="2" />
+
+      <!-- Desk top surface -->
+      <polygon points="800,410 957.5,480 800,550 642.5,480" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
+      <line x1="800" y1="410" x2="800" y2="550" stroke="#6b4426" stroke-opacity="0.3" stroke-width="1.5" />
+    </svg>
+
+    @for (item of wallItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        [style.left.%]="item.x"
+        [style.top.%]="item.y"
+        [style.transform]="'translate(-50%, -50%) scale(' + (item.scale ?? 1) + ')'"
+        class="group absolute focus-visible:outline-none"
+      >
+        <span class="relative flex flex-col items-center">
+          <span
+            class="pointer-events-none absolute -top-8 whitespace-nowrap rounded bg-[#3a2415]/90 px-2 py-1 text-xs font-medium text-amber-100 opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            {{ item.label }}
+          </span>
+          <span
+            class="rounded-lg p-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-amber-500"
+          >
+            <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+          </span>
+        </span>
+      </a>
+    }
+
+    @for (item of deskItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        [style.left.%]="item.x"
+        [style.top.%]="item.y"
+        [style.transform]="'translate(-50%, -50%) scale(' + (item.scale ?? 1) + ')'"
+        class="group absolute focus-visible:outline-none"
+      >
+        <span class="relative flex flex-col items-center">
+          <span
+            class="pointer-events-none absolute -top-8 whitespace-nowrap rounded bg-[#3a2415]/90 px-2 py-1 text-xs font-medium text-amber-100 opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            {{ item.label }}
+          </span>
+          <span
+            class="rounded-lg p-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-amber-500"
+          >
+            <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+          </span>
+        </span>
+      </a>
+    }
+  </div>
+  </div>
+</section>
+
+<!-- Mobile: phone home-screen variant -->
+<section class="min-h-screen bg-gradient-to-b from-neutral-800 to-amber-950 px-6 py-10 text-neutral-100 md:hidden">
+  <div class="text-center">
+    <h1 class="text-xl font-semibold tracking-tight">Shafi Ul Hassan</h1>
+    <p class="mt-1 text-xs text-neutral-300">Tap an icon to explore</p>
+  </div>
+
+  <div class="mt-8 grid grid-cols-3 gap-x-4 gap-y-8">
+    @for (item of allItems; track item.route) {
+      <a [routerLink]="item.route" class="group flex flex-col items-center gap-2">
+        <span
+          class="flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-100/10 shadow-md transition-transform duration-200 group-active:scale-95 group-hover:bg-neutral-100/20"
+        >
+          <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+        </span>
+        <span class="text-center text-xs font-medium">{{ item.label }}</span>
+      </a>
+    }
+  </div>
+</section>
