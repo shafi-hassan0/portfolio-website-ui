@@ -45,19 +45,33 @@
       </svg>
     }
     @case ('frame-cert') {
-      <svg viewBox="0 0 64 64" class="h-12 w-12">
-        <rect x="8" y="8" width="48" height="36" rx="1" fill="#78350f" stroke="currentColor" stroke-width="2" />
-        <rect x="14" y="14" width="36" height="24" fill="#fefce8" />
-        <circle cx="32" cy="26" r="6" fill="#dc2626" />
-        <path d="M28 31 L26 42 L32 38 L38 42 L36 31" fill="#dc2626" />
+      <svg viewBox="0 0 64 64" class="h-20 w-20">
+        <rect x="4" y="4" width="56" height="56" rx="2" fill="#6b4426" stroke="#4a2f1a" stroke-width="2" />
+        <rect x="9" y="9" width="46" height="46" fill="#fefce8" />
+        <rect x="12" y="12" width="40" height="40" fill="none" stroke="#ca8a04" stroke-width="1.5" />
+        <line x1="18" y1="19" x2="46" y2="19" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+        <line x1="22" y1="24" x2="42" y2="24" stroke="#a8a29e" stroke-width="1.2" />
+        <circle cx="32" cy="38" r="8" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
+        <path
+          d="M32 33 L33.6 37 L37.8 37.4 L34.6 40.1 L35.6 44.2 L32 42 L28.4 44.2 L29.4 40.1 L26.2 37.4 L30.4 37 Z"
+          fill="#fde68a"
+        />
+        <path d="M27.5 45 L24 55 L30.5 51 Z" fill="#991b1b" />
+        <path d="M36.5 45 L40 55 L33.5 51 Z" fill="#991b1b" />
       </svg>
     }
     @case ('frame-diploma') {
-      <svg viewBox="0 0 64 64" class="h-12 w-12">
-        <rect x="8" y="8" width="48" height="36" rx="1" fill="#44403c" stroke="currentColor" stroke-width="2" />
-        <rect x="14" y="14" width="36" height="24" fill="#fefce8" />
-        <rect x="20" y="19" width="24" height="14" rx="7" fill="#fde68a" stroke="#ca8a04" stroke-width="1.5" />
-        <line x1="24" y1="26" x2="40" y2="26" stroke="#92400e" stroke-width="1.5" />
+      <svg viewBox="0 0 64 64" class="h-20 w-20">
+        <rect x="4" y="4" width="56" height="56" rx="2" fill="#44403c" stroke="#292524" stroke-width="2" />
+        <ellipse cx="16" cy="32" rx="5" ry="13" fill="#fde68a" stroke="#ca8a04" stroke-width="1.5" />
+        <ellipse cx="48" cy="32" rx="5" ry="13" fill="#fde68a" stroke="#ca8a04" stroke-width="1.5" />
+        <rect x="16" y="19" width="32" height="26" fill="#fef3c7" stroke="#ca8a04" stroke-width="1.5" />
+        <line x1="21" y1="26" x2="30" y2="26" stroke="#92400e" stroke-width="1.2" />
+        <line x1="34" y1="26" x2="43" y2="26" stroke="#92400e" stroke-width="1.2" />
+        <line x1="21" y1="39" x2="27" y2="39" stroke="#92400e" stroke-width="1.2" />
+        <line x1="37" y1="39" x2="43" y2="39" stroke="#92400e" stroke-width="1.2" />
+        <rect x="27" y="17" width="10" height="30" fill="#dc2626" />
+        <path d="M27 41 L22.5 51 L32 45.5 L41.5 51 L37 41 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1" />
       </svg>
     }
     @case ('card-box') {
@@ -106,84 +120,47 @@
     <p class="mt-1 text-sm text-[#8a5a34]">Click around the room to explore, hover to see what's what</p>
   </div>
 
-  <div class="flex flex-1 items-center justify-center overflow-hidden p-4">
+  <div class="flex flex-1 items-center justify-center overflow-hidden">
   <div class="relative aspect-[16/9] w-full max-h-full">
+    <app-room-scene class="absolute inset-0 block h-full w-full" />
+
     <svg
-      class="absolute inset-0 h-full w-full"
-      viewBox="0 0 1600 900"
+      class="absolute inset-0 z-10 h-full w-full"
+      viewBox="160 0 1280 720"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <defs>
-        <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f6e2c8" />
-          <stop offset="100%" stop-color="#e7b98d" />
-        </linearGradient>
-        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
-        </radialGradient>
-      </defs>
+      <!-- Desk legs, drawn first so the chair and plant (nearer the viewer) paint over them -->
+      <line x1="552.5" y1="300" x2="552.5" y2="430" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
+      <line x1="957.5" y1="260" x2="957.5" y2="390" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
+      <line x1="710" y1="370" x2="710" y2="500" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
+      <line x1="800" y1="190" x2="800" y2="320" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
 
-      <!-- Ambient background -->
-      <rect x="0" y="0" width="1600" height="900" fill="url(#bgGradient)" />
-
-      <!-- Left wall -->
-      <polygon points="800,300 350,500 350,220 800,20" fill="#e0ab84" />
-      <!-- Right wall (slightly deeper tone, turned from the light) -->
-      <polygon points="800,300 1250,500 1250,220 800,20" fill="#cf9873" />
-
-      <!-- Wall paneling detail -->
-      <line x1="665" y1="360" x2="665" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
-      <line x1="530" y1="420" x2="530" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
-      <line x1="935" y1="360" x2="935" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
-      <line x1="1070" y1="420" x2="1070" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
-
-      <!-- Picture rail -->
-      <line x1="800" y1="60" x2="350" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
-      <line x1="800" y1="60" x2="1250" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
-
-      <!-- Corner seam -->
-      <line x1="800" y1="20" x2="800" y2="300" stroke="#8a5a34" stroke-opacity="0.35" stroke-width="3" />
-
-      <!-- Wall lamp, purely decorative -->
-      <circle cx="700" cy="330" r="150" fill="url(#lampGlow)" />
-      <path d="M700 210 Q720 240 700 270" stroke="#5c3a24" stroke-width="4" fill="none" stroke-linecap="round" />
-      <path d="M686 270 L714 270 L706 292 L694 292 Z" fill="#fde68a" stroke="#5c3a24" stroke-width="2" />
-      <circle cx="700" cy="208" r="5" fill="#5c3a24" />
-
-      <!-- Floor -->
-      <polygon points="800,300 1250,500 800,700 350,500" fill="#c98a52" />
-
-      <!-- Floor plank seams -->
-      <line x1="620" y1="410" x2="1070" y2="610" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
-      <line x1="980" y1="410" x2="530" y2="610" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
-      <line x1="800" y1="480" x2="500" y2="640" stroke="#8a5a34" stroke-opacity="0.12" stroke-width="2" />
-      <line x1="800" y1="480" x2="1100" y2="640" stroke="#8a5a34" stroke-opacity="0.12" stroke-width="2" />
-
-      <!-- Decorative floor plant, front-left -->
-      <path d="M330 660 H400 L390 720 H340 Z" fill="#b45309" stroke="#5c3a24" stroke-width="2" />
+      <!-- Decorative plant, beside the desk -->
+      <path d="M500 470 H570 L560 530 H510 Z" fill="#b45309" stroke="#5c3a24" stroke-width="2" />
       <path
-        d="M365 660 C 365 630 335 620 320 590 C 350 595 370 615 368 635 C 372 610 405 595 420 578 C 415 615 385 630 365 660 Z"
+        d="M535 470 C 535 440 505 430 490 400 C 520 405 540 425 538 445 C 542 420 575 405 590 388 C 585 425 555 440 535 470 Z"
         fill="#4d9a5c"
         stroke="#2f6b3c"
         stroke-width="1.5"
       />
 
-      <!-- Desk side faces -->
-      <polygon points="642.5,480 800,550 800,680 642.5,630" fill="#6b4426" />
-      <polygon points="800,550 957.5,480 957.5,630 800,680" fill="#5a3820" />
+      <!-- Chair, backrest against the right wall (under the certificate), seat facing into the room -->
+      <line x1="1007" y1="302" x2="1007" y2="392" stroke="#4a2f1a" stroke-width="6" stroke-linecap="round" />
+      <line x1="917" y1="342" x2="917" y2="432" stroke="#4a2f1a" stroke-width="6" stroke-linecap="round" />
+      <line x1="998" y1="378" x2="998" y2="468" stroke="#4a2f1a" stroke-width="6" stroke-linecap="round" />
+      <line x1="1088" y1="338" x2="1088" y2="428" stroke="#4a2f1a" stroke-width="6" stroke-linecap="round" />
+      <!-- Backrest, extruded straight up from the seat's own wall-side edge -->
+      <polygon points="1007,302 1088,338 1088,198 1007,162" fill="#6b4426" stroke="#4a2f1a" stroke-width="2" />
+      <!-- Seat, opening away from the wall into the room -->
+      <polygon points="1007,302 1088,338 998,378 917,342" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
 
-      <!-- Chair (simplified, in front-left of the desk) -->
-      <line x1="539" y1="606" x2="539" y2="696" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
-      <line x1="701" y1="606" x2="701" y2="696" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
-      <line x1="620" y1="642" x2="620" y2="732" stroke="#8a4a3a" stroke-width="6" stroke-linecap="round" />
-      <rect x="585" y="410" width="70" height="160" rx="12" fill="#b45f4d" stroke="#7a3a2c" stroke-width="2" />
-      <polygon points="620,570 701,606 620,642 539,606" fill="#c56a56" stroke="#7a3a2c" stroke-width="2" />
+      <!-- Desk top edge thickness -->
+      <polygon points="552.5,300 710,370 710,384 552.5,314" fill="#5a3820" />
+      <polygon points="710,370 957.5,260 957.5,274 710,384" fill="#6b4426" />
 
-      <!-- Desk top surface -->
-      <polygon points="800,410 957.5,480 800,550 642.5,480" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
-      <line x1="800" y1="410" x2="800" y2="550" stroke="#6b4426" stroke-opacity="0.3" stroke-width="1.5" />
+      <!-- Desk top surface, longer along the back-left wall -->
+      <polygon points="800,190 957.5,260 710,370 552.5,300" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
     </svg>
 
     @for (item of wallItems; track item.route) {
@@ -192,7 +169,7 @@
         [style.left.%]="item.x"
         [style.top.%]="item.y"
         [style.transform]="'translate(-50%, -50%) scale(' + (item.scale ?? 1) + ')'"
-        class="group absolute focus-visible:outline-none"
+        class="group absolute z-20 focus-visible:outline-none"
       >
         <span class="relative flex flex-col items-center">
           <span
@@ -203,7 +180,9 @@
           <span
             class="rounded-lg p-2 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-focus-visible:ring-2 group-focus-visible:ring-amber-500"
           >
-            <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+            <span [style.transform]="'skewY(' + (item.skew ?? 0) + 'deg)'" class="block drop-shadow-md">
+              <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+            </span>
           </span>
         </span>
       </a>
@@ -215,7 +194,7 @@
         [style.left.%]="item.x"
         [style.top.%]="item.y"
         [style.transform]="'translate(-50%, -50%) scale(' + (item.scale ?? 1) + ')'"
-        class="group absolute focus-visible:outline-none"
+        class="group absolute z-20 focus-visible:outline-none"
       >
         <span class="relative flex flex-col items-center">
           <span

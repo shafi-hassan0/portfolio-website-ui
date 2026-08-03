@@ -1,0 +1,12 @@
+<svg viewBox="160 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- Floor -->
+  <polygon points="800,300 1250,500 800,700 350,500" fill="#c98a52" />
+
+  <!-- Hardwood floor planks, running parallel to the back-right wall -->
+  <line x1="732.5" y1="330" x2="1182.5" y2="530" stroke="#8a5a34" stroke-opacity="0.22" stroke-width="2" />
+  <line x1="665" y1="360" x2="1115" y2="560" stroke="#8a5a34" stroke-opacity="0.22" stroke-width="2" />
+  <line x1="597.5" y1="390" x2="1047.5" y2="590" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+  <line x1="530" y1="420" x2="980" y2="620" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+  <line x1="462.5" y1="450" x2="912.5" y2="650" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
+  <line x1="395" y1="480" x2="845" y2="680" stroke="#8a5a34" stroke-opacity="0.18" stroke-width="2" />
+</svg>

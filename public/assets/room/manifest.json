@@ -1,0 +1,22 @@
+{
+  "lighting": {
+    "file": "lighting.svg",
+    "zIndex": 0,
+    "interactive": false
+  },
+  "floor": {
+    "file": "floor.svg",
+    "zIndex": 1,
+    "interactive": false
+  },
+  "walls": {
+    "file": "walls.svg",
+    "zIndex": 2,
+    "interactive": false
+  },
+  "shadows": {
+    "file": "shadows.svg",
+    "zIndex": 3,
+    "interactive": false
+  }
+}

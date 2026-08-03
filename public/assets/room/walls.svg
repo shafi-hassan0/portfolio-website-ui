@@ -1,0 +1,19 @@
+<svg viewBox="160 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left wall -->
+  <polygon points="800,300 350,500 350,220 800,20" fill="#e0ab84" />
+  <!-- Right wall (slightly deeper tone, turned from the light) -->
+  <polygon points="800,300 1250,500 1250,220 800,20" fill="#cf9873" />
+
+  <!-- Wall paneling detail -->
+  <line x1="665" y1="360" x2="665" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+  <line x1="530" y1="420" x2="530" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+  <line x1="935" y1="360" x2="935" y2="80" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+  <line x1="1070" y1="420" x2="1070" y2="140" stroke="#8a5a34" stroke-opacity="0.2" stroke-width="2" />
+
+  <!-- Picture rail -->
+  <line x1="800" y1="60" x2="350" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
+  <line x1="800" y1="60" x2="1250" y2="260" stroke="#8a5a34" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Corner seam -->
+  <line x1="800" y1="20" x2="800" y2="300" stroke="#8a5a34" stroke-opacity="0.35" stroke-width="3" />
+</svg>
