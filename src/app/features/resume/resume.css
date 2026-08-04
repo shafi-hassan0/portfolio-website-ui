@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f6e2c8, #e7b98d);
+  color: #5c3a24;
+}
+
+.page {
+  max-width: 760px;
+  margin: auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin-bottom: 1.1rem;
+  font-weight: 700;
+}
+
+.intro p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: #8a5a34;
+  line-height: 1.6;
+}
+
+.download-card {
+  margin-top: 2.5rem;
+}
+
+.download-btn {
+  display: inline-block;
+  padding: .9rem 2rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8d5a37, #6f4326);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 8px 20px rgba(92,58,36,.25);
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(92,58,36,.35);
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}

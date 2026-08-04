@@ -1,0 +1,39 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #f6e2c8, #e7b98d);
+  color: #5c3a24;
+}
+
+.page {
+  max-width: 32rem;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(92, 58, 36, 0.15);
+  color: #8b4513;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page h1 {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.page p {
+  color: #8a5a34;
+  line-height: 1.6;
+}

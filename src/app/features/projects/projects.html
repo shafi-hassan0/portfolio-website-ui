@@ -1,1 +1,16 @@
-<p>projects works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Projects</h1>
+    <p>A selection of things I've built.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading projects...</p>
+  } @else if (slides().length === 0) {
+    <p class="status">No projects have been published yet.</p>
+  } @else {
+    <div class="carousel-wrap">
+      <app-slider [slides]="slides()"></app-slider>
+    </div>
+  }
+</section>

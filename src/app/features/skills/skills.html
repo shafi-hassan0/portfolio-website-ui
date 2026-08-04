@@ -1,1 +1,63 @@
-<p>skills works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Skills</h1>
+    <p>Tools and technologies I work with.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading skills...</p>
+  } @else if (skills().length === 0) {
+    <p class="status">No skills have been published yet.</p>
+  } @else {
+    <div class="carousel-wrap">
+      <div class="grid-slider">
+
+        <button
+          class="nav-btn previous"
+          (click)="previousPage()"
+          [disabled]="isFirst()"
+          aria-label="Previous">
+          ❮
+        </button>
+
+        <div class="pages-overflow">
+          <div class="pages-container" [ngStyle]="pagesContainerStyle()">
+
+            @for (page of pages(); track $index) {
+              <div class="page-slide" [ngStyle]="getPageStyle()">
+                <div class="skill-grid">
+                  @for (skill of page; track skill._id) {
+                    <div class="skill-card">
+                      <img [src]="iconUrl(skill.icon)" [alt]="skill.name" class="skill-icon" />
+                      <h3 class="skill-name">{{ skill.name }}</h3>
+                      <p class="skill-category">{{ skill.category }}</p>
+                      <p class="skill-proficiency">{{ skill.proficiency }}</p>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+
+          </div>
+        </div>
+
+        <button
+          class="nav-btn next"
+          (click)="nextPage()"
+          [disabled]="isLast()"
+          aria-label="Next">
+          ❯
+        </button>
+
+        @if (pages().length > 1) {
+          <div class="dots">
+            @for (page of pages(); track $index; let i = $index) {
+              <span class="dot" [class.active]="i === currentPage()"></span>
+            }
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,225 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f6e2c8, #e7b98d);
+  color: #5c3a24;
+}
+
+.page {
+  max-width: 760px;
+  margin: auto;
+  padding: 4rem 1.5rem;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.intro h1 {
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  margin-bottom: 1.1rem;
+  font-weight: 700;
+}
+
+.intro p {
+  max-width: 560px;
+  margin: auto;
+  color: #8a5a34;
+  line-height: 1.6;
+}
+
+.contact-info {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  color: #734728;
+  font-weight: 500;
+}
+
+.contact-card {
+  background: rgba(255,255,255,.45);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid rgba(92,58,36,.15);
+  box-shadow:
+      0 12px 30px rgba(0,0,0,.08),
+      inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: .5rem;
+  font-weight: 600;
+  color: #5c3a24;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  border: 2px solid #d9b28d;
+  background: rgba(255,255,255,.85);
+  font-size: 1rem;
+  color: #5c3a24;
+  transition: .25s;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b38766;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #b66d3c;
+  box-shadow: 0 0 0 4px rgba(182,109,60,.15);
+}
+
+button {
+  align-self: flex-start;
+  padding: .9rem 2rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(
+      135deg,
+      #8d5a37,
+      #6f4326
+  );
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 8px 20px rgba(92,58,36,.25);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(92,58,36,.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .contact-card {
+    padding: 1.5rem;
+  }
+
+  .contact-info {
+    gap: .75rem;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+.toast {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  max-width: 24rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(92,58,36,.15);
+  border-left: 4px solid #8b4513;
+  box-shadow:
+      0 12px 30px rgba(0,0,0,.15),
+      inset 0 1px 0 rgba(255,255,255,.4);
+  animation: toast-in .3s ease-out;
+}
+
+.toast.success {
+  border-left-color: #5c7a3a;
+}
+
+.toast.error {
+  border-left-color: #a8402c;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.toast.success .toast-icon {
+  color: #5c7a3a;
+}
+
+.toast.error .toast-icon {
+  color: #a8402c;
+}
+
+.toast-message {
+  flex: 1;
+  color: #5c3a24;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.toast-close {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: #8a5a34;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toast-close:hover {
+  color: #5c3a24;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .toast {
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
+}

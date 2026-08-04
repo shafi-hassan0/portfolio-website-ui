@@ -1,1 +1,17 @@
-<p>now works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Now</h1>
+    <p>What I'm learning, building, and wrapping up lately.</p>
+    @if (updatedDate()) {
+      <p class="updated">Last updated {{ updatedDate() }}</p>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading...</p>
+  } @else {
+    <div class="carousel-wrap">
+      <app-slider [slides]="slides()"></app-slider>
+    </div>
+  }
+</section>
