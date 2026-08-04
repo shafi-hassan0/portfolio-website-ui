@@ -1,1 +1,16 @@
-<p>experience works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Experience</h1>
+    <p>Where I've worked and what I've built.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading experience...</p>
+  } @else if (slides().length === 0) {
+    <p class="status">No experience entries have been published yet.</p>
+  } @else {
+    <div class="carousel-wrap">
+      <app-slider [slides]="slides()"></app-slider>
+    </div>
+  }
+</section>

@@ -1,0 +1,73 @@
+<div class="slider">
+
+    <button
+        class="nav-btn previous"
+        (click)="previousSlide()"
+        [disabled]="isFirst()"
+        aria-label="Previous">
+        ❮
+    </button>
+
+    <div class="slides-overflow" #viewport>
+        <div
+            class="slides-container"
+            [ngStyle]="slidesContainerWidth()">
+
+            @for (slide of slides(); track slide.id) {
+                <div
+                    class="slide"
+                    [ngStyle]="getSlideStyle()">
+
+                    <mat-card appearance="outlined">
+
+                        @if (slide.image) {
+                            <img
+                                mat-card-image
+                                [src]="slide.image"
+                                [alt]="slide.title">
+                        }
+
+                        <mat-card-header>
+                            <mat-card-title>
+                                {{ slide.title }}
+                            </mat-card-title>
+                        </mat-card-header>
+
+                        <mat-card-content>
+                            <p>
+                                {{ slide.description }}
+                            </p>
+
+                            @if (slide.link) {
+                                <a class="card-link" [href]="slide.link" target="_blank" rel="noopener noreferrer">
+                                    {{ slide.linkLabel ?? 'View credential' }} &rarr;
+                                </a>
+                            }
+                        </mat-card-content>
+
+                    </mat-card>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+
+    <button
+        class="nav-btn next"
+        (click)="nextSlide()"
+        [disabled]="isLast()"
+        aria-label="Next">
+        ❯
+    </button>
+
+    @if (slides().length > 1) {
+        <div class="dots">
+            @for (slide of slides(); track slide.id; let i = $index) {
+                <span class="dot" [class.active]="i === currentSlide()"></span>
+            }
+        </div>
+    }
+
+</div>

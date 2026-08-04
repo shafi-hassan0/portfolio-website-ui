@@ -1,1 +1,16 @@
-<p>certifications works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Certifications</h1>
+    <p>Credentials I've earned along the way.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading certifications...</p>
+  } @else if (slides().length === 0) {
+    <p class="status">No certifications have been published yet.</p>
+  } @else {
+    <div class="carousel-wrap">
+      <app-slider [slides]="slides()"></app-slider>
+    </div>
+  }
+</section>

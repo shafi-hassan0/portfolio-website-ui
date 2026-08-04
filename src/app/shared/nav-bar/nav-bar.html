@@ -1,30 +1,30 @@
-<nav class="sticky top-0 z-50 bg-neutral-900 text-neutral-100 shadow-md">
+<nav class="sticky top-0 z-50 bg-[#f6e2c8] text-[#5c3a24] shadow-md">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
     <a
       routerLink="/"
-      class="shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight hover:text-amber-400"
+      class="shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight hover:text-[#8b4513]"
     >
       Shafi's Personal Portfolio
     </a>
 
     <button
       type="button"
-      class="rounded p-2 hover:bg-neutral-800 md:hidden"
+      class="rounded p-2 hover:bg-[#5c3a24]/10 lg:hidden"
       (click)="toggleMenu()"
       aria-label="Toggle navigation menu"
     >
-      <span class="block h-0.5 w-6 bg-neutral-100 mb-1"></span>
-      <span class="block h-0.5 w-6 bg-neutral-100 mb-1"></span>
-      <span class="block h-0.5 w-6 bg-neutral-100"></span>
+      <span class="block h-0.5 w-6 bg-[#5c3a24] mb-1"></span>
+      <span class="block h-0.5 w-6 bg-[#5c3a24] mb-1"></span>
+      <span class="block h-0.5 w-6 bg-[#5c3a24]"></span>
     </button>
 
-    <ul class="hidden min-w-0 items-center gap-0.5 overflow-x-auto md:flex">
+    <ul class="hidden min-w-0 items-center gap-0.5 overflow-x-auto lg:flex">
       @for (link of links; track link.path) {
         <li>
           <a
             [routerLink]="link.path"
-            routerLinkActive="bg-neutral-800 text-amber-400"
-            class="block whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium hover:text-amber-400"
+            routerLinkActive="bg-[#5c3a24]/10 text-[#8b4513]"
+            class="block whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium hover:text-[#8b4513]"
           >
             {{ link.label }}
           </a>
@@ -34,14 +34,14 @@
   </div>
 
   @if (isMenuOpen()) {
-    <ul class="flex flex-col gap-1 border-t border-neutral-800 px-4 py-3 md:hidden">
+    <ul class="flex flex-col gap-1 border-t border-[#c8996b] px-4 py-3 lg:hidden">
       @for (link of links; track link.path) {
         <li>
           <a
             [routerLink]="link.path"
-            routerLinkActive="bg-neutral-800 text-amber-400"
+            routerLinkActive="bg-[#5c3a24]/10 text-[#8b4513]"
             (click)="closeMenu()"
-            class="block rounded px-3 py-2 text-sm font-medium hover:text-amber-400"
+            class="block rounded px-3 py-2 text-sm font-medium hover:text-[#8b4513]"
           >
             {{ link.label }}
           </a>

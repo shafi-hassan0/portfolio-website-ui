@@ -13,6 +13,7 @@ export interface Education {
   endDate: string;
   achievements: string[];
   published: boolean;
+  image?: string;
 }
 
 @Injectable({ providedIn: 'root' })

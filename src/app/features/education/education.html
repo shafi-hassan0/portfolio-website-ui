@@ -1,1 +1,16 @@
-<p>education works!</p>
+<section class="page">
+  <div class="intro">
+    <h1>Education</h1>
+    <p>My academic background.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Loading education...</p>
+  } @else if (slides().length === 0) {
+    <p class="status">No education entries have been published yet.</p>
+  } @else {
+    <div class="carousel-wrap">
+      <app-slider [slides]="slides()"></app-slider>
+    </div>
+  }
+</section>
