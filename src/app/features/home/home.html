@@ -114,9 +114,9 @@
 </ng-template>
 
 <!-- Desktop: an isometric room corner, desk and chair facing the viewer -->
-<section class="hidden bg-[#f2d9bd] text-[#5c3a24] md:flex md:min-h-screen md:flex-col">
+<section class="hidden bg-gradient-to-b from-[#f6e2c8] to-[#e7b98d] text-[#5c3a24] md:flex md:min-h-screen md:flex-col">
   <div class="px-8 pb-2 pt-8 text-center">
-    <h1 class="text-2xl font-semibold tracking-tight">Shafi Ul Hassan</h1>
+    <h1 class="text-2xl font-semibold tracking-tight">Shafi's Portfolio</h1>
     <p class="mt-1 text-sm text-[#8a5a34]">Click around the room to explore, hover to see what's what</p>
   </div>
 
@@ -124,26 +124,12 @@
   <div class="relative aspect-[16/9] w-full max-h-full">
     <app-room-scene class="absolute inset-0 block h-full w-full" />
 
-    <svg
-      class="absolute inset-0 z-10 h-full w-full"
-      viewBox="160 0 1280 720"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
+    <svg class="absolute inset-0 z-10 h-full w-full" viewBox="160 0 1280 720" preserveAspectRatio="none">
       <!-- Desk legs, drawn first so the chair and plant (nearer the viewer) paint over them -->
-      <line x1="552.5" y1="300" x2="552.5" y2="430" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
+      <line x1="420.5" y1="350" x2="420.5" y2="490" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
       <line x1="957.5" y1="260" x2="957.5" y2="390" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
-      <line x1="710" y1="370" x2="710" y2="500" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
+      <line x1="610" y1="420" x2="610" y2="550" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
       <line x1="800" y1="190" x2="800" y2="320" stroke="#4a2f1a" stroke-width="7" stroke-linecap="round" />
-
-      <!-- Decorative plant, beside the desk -->
-      <path d="M500 470 H570 L560 530 H510 Z" fill="#b45309" stroke="#5c3a24" stroke-width="2" />
-      <path
-        d="M535 470 C 535 440 505 430 490 400 C 520 405 540 425 538 445 C 542 420 575 405 590 388 C 585 425 555 440 535 470 Z"
-        fill="#4d9a5c"
-        stroke="#2f6b3c"
-        stroke-width="1.5"
-      />
 
       <!-- Chair, backrest against the right wall (under the certificate), seat facing into the room -->
       <line x1="1007" y1="302" x2="1007" y2="392" stroke="#4a2f1a" stroke-width="6" stroke-linecap="round" />
@@ -156,12 +142,203 @@
       <polygon points="1007,302 1088,338 998,378 917,342" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
 
       <!-- Desk top edge thickness -->
-      <polygon points="552.5,300 710,370 710,384 552.5,314" fill="#5a3820" />
-      <polygon points="710,370 957.5,260 957.5,274 710,384" fill="#6b4426" />
+      <!-- <polygon points="552.5,300 710,370 710,384 552.5,314" fill="#5a3820" /> -->
+      <polygon points="420.5,350 610,420 610,434 420.5,364" fill="#5a3820" />
+      <polygon points="610,420 957.5,260 957.5,274 610,434" fill="#6b4426" />
 
       <!-- Desk top surface, longer along the back-left wall -->
-      <polygon points="800,190 957.5,260 710,370 552.5,300" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
-    </svg>
+      <!-- <polygon points="800,190 957.5,260 710,370 552.5,300" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" /> -->
+      <polygon points="800,190 957.5,260 610,420 420.5,350" fill="#8b5e3c" stroke="#6b4426" stroke-width="2" />
+
+      <!-- Laptop, angled to match the desk surface, screen hinge against the back-left -->
+      <!-- edge (flush with the wall the diploma hangs on), open display facing the chair -->
+      <a
+        routerLink="/projects"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('projects')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('projects')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <polygon points="712,229 784,261 712,293 640,261" fill="#3f3f3f" stroke="#1f1f1f" stroke-width="2" />
+        <polygon points="712,237 766,261 712,285 658,261" fill="#57534e" />
+        <polygon points="712,229 640,261 661.6,210.6 733.6,178.6" fill="#2b2b2b" stroke="#1f1f1f" stroke-width="2" />
+        <polygon points="707.5,227.3 648.4,253.6 666.1,212.3 725.2,186" fill="#0f172a" />
+        <path d="M672,214 L680,220 L672,226" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="683" y1="223" x2="695" y2="227" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+      </a>
+
+      <!-- Pencil cup, tucked into the desk's back corner where it meets the wall corner -->
+      <a
+        routerLink="/skills"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('skills')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('skills')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Front-left wall -->
+        <polygon points="790.6,182.2 769.2,172.7 769.2,210.7 790.6,220.2" fill="#6b7280" stroke="#374151" stroke-width="2" />
+        <!-- Front-right wall -->
+        <polygon points="814.4,171.6 790.6,182.2 790.6,220.2 814.4,209.6" fill="#57606f" stroke="#374151" stroke-width="2" />
+        <!-- Rim opening -->
+        <polygon points="793.0,162.1 814.4,171.6 790.6,182.2 769.2,172.7" fill="#818da0" stroke="#374151" stroke-width="2" />
+        <line x1="778.8" y1="170.5" x2="770.8" y2="140.5" stroke="#a3673c" stroke-width="4" stroke-linecap="round" />
+        <line x1="791.8" y1="166.5" x2="791.8" y2="135.5" stroke="#a3673c" stroke-width="4" stroke-linecap="round" />
+        <line x1="804.8" y1="169.5" x2="812.8" y2="142.5" stroke="#a3673c" stroke-width="4" stroke-linecap="round" />
+      </a>
+
+      <!-- Card box, between the laptop and pencil cup, against the back-left (diploma) wall -->
+      <a
+        routerLink="/experience"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('experience')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('experience')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Front-left wall -->
+        <polygon points="749.2,203.0 734.1,196.3 734.1,226.3 749.2,233.0" fill="#3d2717" stroke="#1f1f1f" stroke-width="2" />
+        <!-- Back card, recessed inside the slot, tilted toward the chair -->
+        <polygon points="748,199 756,195.4 756,207.4 748,211" fill="#e2e8f0" stroke="#1f1f1f" stroke-width="1.2" />
+        <polygon points="748,199 756,195.4 756,199.9 748,203.5" fill="#dc2626" stroke="#1f1f1f" stroke-width="1" />
+        <!-- Middle card, recessed inside the slot, tilted toward the chair -->
+        <polygon points="752,197 760,193.4 760,205.4 752,209" fill="#f1f5f9" stroke="#1f1f1f" stroke-width="1.2" />
+        <polygon points="752,197 760,193.4 760,197.9 752,201.5" fill="#dc2626" stroke="#1f1f1f" stroke-width="1" />
+        <!-- Collar, cut open at the front so the slot reads as recessed rather than a flat lid -->
+        <polygon points="753.4,187.7 768.5,194.4 764.64,196.12 757.09,192.77 745.51,197.93 753.06,201.28 749.2,203.0 734.1,196.3" fill="#5b3a29" stroke="#1f1f1f" stroke-width="1.5" />
+        <!-- Front-right wall, cut open so the slot continues down the front face -->
+        <polygon points="768.5,194.4 764.64,196.12 764.64,210.12 753.06,215.28 753.06,201.28 749.2,203.0 749.2,233.0 768.5,224.4" fill="#4a2f1a" stroke="#1f1f1f" stroke-width="2" />
+      </a>
+
+      <!-- Leather book, sitting flat on the desk in front of the pencil/card holder, -->
+      <!-- long edge parallel to the certification wall -->
+      <a
+        routerLink="/about"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('about')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('about')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Pages, showing thickness along the front edge -->
+        <polygon points="852.88,257.5 805.63,236.5 805.63,250.5 852.88,271.5" fill="#d8b98c" stroke="#5c3620" stroke-width="1.5" />
+        <!-- Side thickness, showing depth along the right edge -->
+        <polygon points="887.53,242.1 852.88,257.5 852.88,271.5 887.53,256.1" fill="#c2a374" stroke="#5c3620" stroke-width="1.5" />
+        <!-- Cover -->
+        <polygon points="840.28,221.1 887.53,242.1 852.88,257.5 805.63,236.5" fill="#7c4a2d" stroke="#4a2f1a" stroke-width="2" />
+        <!-- Spine -->
+        <polygon points="840.28,221.1 848.15,224.6 813.5,240.0 805.63,236.5" fill="#5c3620" stroke="#3d2717" stroke-width="1.2" />
+        <!-- Scribbled title, near the top of the book closest to the pencil cup -->
+        <line x1="815.75" y1="235.68" x2="840.81" y2="224.0" stroke="#d8b98c" stroke-width="2" stroke-linecap="round" />
+        <line x1="829.89" y1="242.41" x2="857.95" y2="229.73" stroke="#d8b98c" stroke-width="2" stroke-linecap="round" />
+      </a>
+
+      <!-- Sticky-note to-do stack, sitting flat in front of the laptop, checkbox side -->
+      <!-- leaning toward the book and certification -->
+      <a
+        routerLink="/now"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('now')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('now')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <polygon points="810,280 843.75,295 810,310 780.25,295" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
+        <polygon points="810,274 843.75,289 810,304 780.25,289" fill="#fde047" stroke="#a16207" stroke-width="1.5" />
+        <polygon points="810,268 843.75,283 810,298 780.25,283" fill="#fef08a" stroke="#a16207" stroke-width="1.5" />
+        <!-- Checkbox/text marks, rotated to match the pad's front/bottom edge angle -->
+        <g transform="rotate(-40 771.5 318)">
+          <rect x="810" y="305" width="6" height="6" fill="none" stroke="#a16207" stroke-width="1.5" />
+          <line x1="820" y1="310" x2="833" y2="312" stroke="#a16207" stroke-width="1.5" />
+          <rect x="813" y="316" width="6" height="6" fill="none" stroke="#a16207" stroke-width="1.5" />
+          <line x1="821" y1="322" x2="835" y2="324" stroke="#a16207" stroke-width="1.5" />
+        </g>
+      </a>
+
+      <!-- Game controller, at the desk's front corner next to the sticky-note pad -->
+      <a
+        routerLink="/playground"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('playground')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('playground')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Maps the icon's 58.189x58.189 box onto the desk surface: x-axis along -->
+        <!-- rightVec (toward the open floor/chair), y-axis along leftVec (desk depth) -->
+        <g transform="matrix(1 -.5 1 1 690.575 300.3)">
+          <!-- Underside, a darker copy of the body nudged down to read as thickness -->
+          <path style="fill:#1e262c;" transform="translate(0,3.5)" d="M29.095,39.268h9.446c1.701,0,3.346,0.609,4.638,1.716l9.128,7.828  c0.611,0.524,1.505,0.614,2.184,0.183c9.496-6.01-2.022-29.728-4.305-34.034c-0.242-0.457-0.641-2.936-1.126-3.113l-7.676-2.791  c-0.673-0.245-1.422-0.155-2.017,0.242c0,0-2.164,1.383-2.649,1.383h-8.425h-6.549c-0.485,0-2.921-1.383-2.921-1.383  c-0.596-0.397-1.345-0.487-2.017-0.242L9.13,11.848c-0.486,0.177-0.884,2.656-1.126,3.113C5.721,19.267-5.797,42.985,3.699,48.995  c0.68,0.43,1.574,0.34,2.184-0.183l9.128-7.828c1.292-1.107,2.937-1.716,4.638-1.716H29.095z"/>
+          <path style="fill:#38454F;" d="M29.095,39.268h9.446c1.701,0,3.346,0.609,4.638,1.716l9.128,7.828  c0.611,0.524,1.505,0.614,2.184,0.183c9.496-6.01-2.022-29.728-4.305-34.034c-0.242-0.457-0.641-2.936-1.126-3.113l-7.676-2.791  c-0.673-0.245-1.422-0.155-2.017,0.242c0,0-2.164,1.383-2.649,1.383h-8.425h-6.549c-0.485,0-2.921-1.383-2.921-1.383  c-0.596-0.397-1.345-0.487-2.017-0.242L9.13,11.848c-0.486,0.177-0.884,2.656-1.126,3.113C5.721,19.267-5.797,42.985,3.699,48.995  c0.68,0.43,1.574,0.34,2.184-0.183l9.128-7.828c1.292-1.107,2.937-1.716,4.638-1.716H29.095z"/>
+          <circle style="fill:#546A79;" cx="36.786" cy="30.268" r="4"/>
+          <circle style="fill:#546A79;" cx="13.786" cy="20.268" r="4"/>
+          <circle style="fill:#EBBA16;" cx="43.786" cy="16.268" r="2"/>
+          <circle style="fill:#7383BF;" cx="39.786" cy="20.268" r="2"/>
+          <circle style="fill:#D75A4A;" cx="47.786" cy="20.268" r="2"/>
+          <circle style="fill:#61B872;" cx="43.786" cy="24.268" r="2"/>
+          <path style="fill:#AFB6BB;" d="M31.786,11.712c0-0.192-0.019-0.38-0.054-0.561c-0.035-0.181-0.111-0.338-0.215-0.469  c-1.171,0-2.08,0-2.479,0c-0.085,0.007-0.165,0.03-0.251,0.03c-0.087,0-0.167-0.022-0.251-0.03c-0.013,0-0.242,0-0.242,0h-2.247  c-0.088,0.114-0.158,0.245-0.192,0.4c-0.087,0.398-0.094,0.827,0,1.271c0.248,1.17,1.225,2.113,2.404,2.314  C30.148,14.989,31.786,13.542,31.786,11.712z"/>
+          <path style="fill:#546A79;" d="M27.286,27.921H24v-3.286c0-0.395-0.32-0.714-0.714-0.714h-2.571c-0.395,0-0.714,0.32-0.714,0.714  v3.286h-3.286c-0.395,0-0.714,0.32-0.714,0.714v2.571c0,0.395,0.32,0.714,0.714,0.714H20v3.286c0,0.395,0.32,0.714,0.714,0.714  h2.571c0.395,0,0.714-0.32,0.714-0.714v-3.286h3.286c0.395,0,0.714-0.32,0.714-0.714v-2.571C28,28.241,27.68,27.921,27.286,27.921z"/>
+        </g>
+      </a>
+
+      <!-- Resume, a paper resting in an open black leather portfolio, near the desk's left corner -->
+      <a
+        routerLink="/resume"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('resume')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('resume')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Portfolio thickness, front-left face -->
+        <polygon points="669.6965,345.2125 626.384,325.9625 626.384,333.4625 669.6965,352.7125" fill="#0d0d0d" stroke="#000000" stroke-width="1.5" />
+        <!-- Portfolio thickness, front-right face (toward the open floor) -->
+        <polygon points="699.0875,332.15 669.6965,345.2125 669.6965,352.7125 699.0875,339.65" fill="#161616" stroke="#000000" stroke-width="1.5" />
+        <!-- Portfolio cover -->
+        <polygon points="655.775,312.9 699.0875,332.15 669.6965,345.2125 626.384,325.9625" fill="#1c1c1c" stroke="#000000" stroke-width="2" />
+        <!-- Resume page -->
+        <polygon points="657.4455,316.7775 690.363,331.4075 668.026,341.335 635.1085,326.705" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+        <!-- Text lines -->
+        <line x1="642.63" y1="328.45" x2="660.84" y2="320.45" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="650.63" y1="334.45" x2="673.84" y2="323.45" stroke="#94a3b8" stroke-width="1.2" />
+        <line x1="662.63" y1="338.45" x2="680.84" y2="329.45" stroke="#94a3b8" stroke-width="1.2" />
+      </a>
+
+      <!-- Contact letter/envelope, same treatment as the resume portfolio, to its left -->
+      <a
+        routerLink="/contact"
+        class="cursor-pointer focus-visible:outline-none"
+        (mouseenter)="hoveredFurnitureKey.set('contact')"
+        (mouseleave)="hoveredFurnitureKey.set(null)"
+        (focus)="hoveredFurnitureKey.set('contact')"
+        (blur)="hoveredFurnitureKey.set(null)"
+      >
+        <!-- Envelope thickness, front-left face -->
+        <polygon points="587.4025,369.41 558.0125,356.35 558.0125,363.85 587.4025,376.91" fill="#94a3b8" stroke="#64748b" stroke-width="1.5" />
+        <!-- Envelope thickness, front-right face (toward the open floor) -->
+        <polygon points="630.715,350.16 587.4025,369.41 587.4025,376.91 630.715,357.66" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+        <!-- Envelope body -->
+        <polygon points="601.325,337.1 630.715,350.16 587.4025,369.41 558.0125,356.35" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+        <!-- Flap fold -->
+        <!-- <line x1="601.325" y1="337.1" x2="596.53" y2="352.29" stroke="#94a3b8" stroke-width="1.5" />
+        <line x1="630.715" y1="350.16" x2="596.53" y2="352.29" stroke="#94a3b8" stroke-width="1.5" /> -->
+        <line x1="558.0125" y1="356.35" x2="596.53" y2="352.29" stroke="#94a3b8" stroke-width="1.5" />
+        <line x1="601.325" y1="337.1" x2="596.53" y2="352.29" stroke="#94a3b8" stroke-width="1.5" />
+      </a>
+  </svg>
+
+    <!-- Shared tooltip overlay: renders above every SVG layer on the page (highest z-index), -->
+    <!-- so hand-drawn furniture tooltips can never be clipped by an SVG's own stacking context -->
+    @if (hoveredFurnitureItem(); as item) {
+      <div
+        class="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-[#3a2415]/90 px-2 py-1 text-xs font-medium text-amber-100 shadow"
+        [style.left.%]="item.x"
+        [style.top.%]="item.y"
+      >
+        {{ item.label }}
+      </div>
+    }
 
     @for (item of wallItems; track item.route) {
       <a
@@ -215,17 +392,17 @@
 </section>
 
 <!-- Mobile: phone home-screen variant -->
-<section class="min-h-screen bg-gradient-to-b from-neutral-800 to-amber-950 px-6 py-10 text-neutral-100 md:hidden">
+<section class="min-h-screen bg-gradient-to-b from-[#f6e2c8] to-[#e7b98d] px-6 py-10 text-[#5c3a24] md:hidden">
   <div class="text-center">
-    <h1 class="text-xl font-semibold tracking-tight">Shafi Ul Hassan</h1>
-    <p class="mt-1 text-xs text-neutral-300">Tap an icon to explore</p>
+    <h1 class="text-xl font-semibold tracking-tight">Shafi's Portfolio</h1>
+    <p class="mt-1 text-xs text-[#8a5a34]">Tap an icon to explore</p>
   </div>
 
   <div class="mt-8 grid grid-cols-3 gap-x-4 gap-y-8">
     @for (item of allItems; track item.route) {
       <a [routerLink]="item.route" class="group flex flex-col items-center gap-2">
         <span
-          class="flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-100/10 shadow-md transition-transform duration-200 group-active:scale-95 group-hover:bg-neutral-100/20"
+          [class]="'flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-300 shadow-md transition-transform duration-200 group-active:scale-95 group-hover:bg-neutral-400 ' + (item.icon === 'frame-diploma' || item.icon === 'frame-cert' ? '[&_svg]:h-11 [&_svg]:w-11' : '')"
         >
           <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
         </span>

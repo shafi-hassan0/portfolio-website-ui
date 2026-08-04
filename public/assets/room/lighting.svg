@@ -5,5 +5,5 @@
       <stop offset="100%" stop-color="#e7b98d" />
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="1600" height="900" fill="url(#bgGradient)" />
+  <rect x="0" y="0" width="1600" height="900" fill="none" />
 </svg>
