@@ -14,7 +14,7 @@ export interface StoryChapter {
   chapterNumber: number;
   title: string;
   dateStart: string;
-  dateEnd: string;
+  dateEnd: string | null;
   content: string;
   images: StoryChapterImage[];
   order: number;

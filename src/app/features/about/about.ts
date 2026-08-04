@@ -1,4 +1,6 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { StoryChapter, StoryChapterService } from '../../core/services/story-chapter.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-about',
@@ -6,146 +8,65 @@ import { Component, AfterViewInit } from '@angular/core';
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
-export class About implements AfterViewInit {
+export class About implements OnInit {
+  private readonly storyChapterService = inject(StoryChapterService);
 
-  ngAfterViewInit(): void {
+  protected readonly chapters = signal<StoryChapter[]>([]);
+  protected readonly loading = signal(true);
+  protected readonly activeIndex = signal(0);
+  protected readonly direction = signal<'forward' | 'backward'>('forward');
+  protected readonly opened = signal(false);
+  protected readonly opening = signal(false);
 
-    // Turn pages when clicking next/prev buttons
-    const pageTurnBtn = document.querySelectorAll('.nextprev-btn');
+  protected readonly activeChapter = computed(() => this.chapters()[this.activeIndex()]);
+  protected readonly activeChapterParagraphs = computed(() => {
+    const chapter = this.activeChapter();
+    return chapter ? chapter.content.split('\n\n') : [];
+  });
+  protected readonly isFirst = computed(() => this.activeIndex() === 0);
+  protected readonly isLast = computed(() => this.activeIndex() === this.chapters().length - 1);
 
-    pageTurnBtn.forEach((el, index) => {
-      el.addEventListener('click', () => {
-
-        const pageTurnId = el.getAttribute('data-page');
-        const pageTurn = document.getElementById(pageTurnId!);
-
-        if (pageTurn?.classList.contains('turn')) {
-          pageTurn.classList.remove('turn');
-
-          setTimeout(() => {
-            (pageTurn as HTMLElement).style.zIndex = `${20 - index}`;
-          }, 500);
-
-        } else if (pageTurn) {
-          pageTurn.classList.add('turn');
-
-          setTimeout(() => {
-            (pageTurn as HTMLElement).style.zIndex = `${20 + index}`;
-          }, 500);
-        }
-      });
+  ngOnInit(): void {
+    this.storyChapterService.getAll().subscribe((chapters) => {
+      this.chapters.set(chapters);
+      this.loading.set(false);
     });
+  }
 
+  protected goToChapter(index: number): void {
+    if (index === this.activeIndex()) return;
+    this.direction.set(index > this.activeIndex() ? 'forward' : 'backward');
+    this.activeIndex.set(index);
+  }
 
-    // Contact me button
-    const pages = document.querySelectorAll('.book-page.page-right');
-    const contactMeBtn = document.querySelector('.btn.contact-me');
+  protected next(): void {
+    if (!this.isLast()) this.goToChapter(this.activeIndex() + 1);
+  }
 
-    contactMeBtn?.addEventListener('click', () => {
+  protected previous(): void {
+    if (!this.isFirst()) this.goToChapter(this.activeIndex() - 1);
+  }
 
-      pages.forEach((page, index) => {
+  protected hideBrokenImage(event: Event): void {
+    (event.target as HTMLImageElement).style.display = 'none';
+  }
 
-        setTimeout(() => {
-          page.classList.add('turn');
+  protected imageUrl(path: string): string {
+    return `${environment.assetsBaseUrl}${path}`;
+  }
 
-          setTimeout(() => {
-            (page as HTMLElement).style.zIndex = `${20 + index}`;
-          }, 500);
+  /** Company logos shouldn't be cropped by object-fit: cover like the photos are. */
+  protected isLogoImage(path: string): boolean {
+    return /tahzoo|kinsale|john-tyler|vcu/i.test(path);
+  }
 
-        }, (index + 1) * 200 + 100);
+  protected dateRange(chapter: StoryChapter): string {
+    return chapter.dateEnd ? `${chapter.dateStart} – ${chapter.dateEnd}` : chapter.dateStart;
+  }
 
-      });
-
-    });
-
-
-    // Reverse index function
-    let totalPages = pages.length;
-    let pageNumber = 0;
-
-    const reverseIndex = () => {
-      pageNumber--;
-
-      if (pageNumber < 0) {
-        pageNumber = totalPages - 1;
-      }
-    };
-
-
-    // Back profile button
-    const backProfileBtn = document.querySelector('.back-profile');
-
-    backProfileBtn?.addEventListener('click', () => {
-
-      pages.forEach((_, index) => {
-
-        setTimeout(() => {
-
-          reverseIndex();
-
-          pages[pageNumber].classList.remove('turn');
-
-          setTimeout(() => {
-
-            reverseIndex();
-
-            (pages[pageNumber] as HTMLElement).style.zIndex =
-              `${10 + index}`;
-
-          }, 500);
-
-        }, (index + 1) * 200 + 100);
-
-      });
-
-    });
-
-
-    // Opening animation
-    const coverRight = document.querySelector('.cover.cover-right');
-    const pageLeft = document.querySelector('.book-page.page-left');
-
-
-    setTimeout(() => {
-      coverRight?.classList.add('turn');
-    }, 2100);
-
-
-    setTimeout(() => {
-      if (coverRight) {
-        (coverRight as HTMLElement).style.zIndex = '-1';
-      }
-    }, 2800);
-
-
-    setTimeout(() => {
-      if (pageLeft) {
-        (pageLeft as HTMLElement).style.zIndex = '20';
-      }
-    }, 3200);
-
-
-    // Open all right pages
-    pages.forEach((_, index) => {
-
-      setTimeout(() => {
-
-        reverseIndex();
-
-        pages[pageNumber].classList.remove('turn');
-
-        setTimeout(() => {
-
-          reverseIndex();
-
-          (pages[pageNumber] as HTMLElement).style.zIndex =
-            `${10 + index}`;
-
-        }, 500);
-
-      }, (index + 1) * 200 + 2100);
-
-    });
-
+  protected openBook(): void {
+    if (this.opening() || this.opened()) return;
+    this.opening.set(true);
+    setTimeout(() => this.opened.set(true), 2200);
   }
 }
