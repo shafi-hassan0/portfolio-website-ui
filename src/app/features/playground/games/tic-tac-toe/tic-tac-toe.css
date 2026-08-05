@@ -5,6 +5,37 @@
   gap: 1.25rem;
 }
 
+.difficulty-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.difficulty-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid #c8996b;
+  background: #fdf6ec;
+  color: #5c3a24;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.difficulty-btn:hover {
+  background: #f3ead9;
+}
+
+.difficulty-btn.active {
+  background: linear-gradient(135deg, #8d5a37, #6f4326);
+  border-color: #6f4326;
+  color: white;
+}
+
 .status-line {
   min-height: 1.5rem;
   font-size: 1.1rem;

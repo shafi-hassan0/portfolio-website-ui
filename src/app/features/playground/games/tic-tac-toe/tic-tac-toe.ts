@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 
 type Cell = 'X' | 'O' | null;
 type GameStatus = 'playing' | 'won' | 'lost' | 'draw';
+type Difficulty = 'easy' | 'medium' | 'hard';
 
 const LINES = [
   [0, 1, 2],
@@ -15,7 +16,12 @@ const LINES = [
 ];
 
 const COMPUTER_MOVE_DELAY_MS = 450;
-const OPTIMAL_MOVE_CHANCE = 0.75;
+
+const OPTIMAL_MOVE_CHANCE: Record<Difficulty, number> = {
+  easy: 0.5,
+  medium: 0.7,
+  hard: 0.9,
+};
 
 function getWinner(board: Cell[]): { winner: 'X' | 'O'; line: number[] } | null {
   for (const line of LINES) {
@@ -68,10 +74,10 @@ function optimalMove(board: Cell[]): number {
   return move;
 }
 
-/** 75% of the time plays the optimal move; otherwise picks a random, non-optimal move. */
-function computerMove(board: Cell[]): number {
+/** Plays the optimal move with a probability set by difficulty; otherwise picks a random, non-optimal move. */
+function computerMove(board: Cell[], difficulty: Difficulty): number {
   const optimal = optimalMove(board);
-  if (Math.random() < OPTIMAL_MOVE_CHANCE) return optimal;
+  if (Math.random() < OPTIMAL_MOVE_CHANCE[difficulty]) return optimal;
 
   const otherMoves = emptyCells(board).filter((index) => index !== optimal);
   if (otherMoves.length === 0) return optimal;
@@ -91,6 +97,13 @@ export class TicTacToe {
   protected readonly status = signal<GameStatus>('playing');
   protected readonly winningLine = signal<number[] | null>(null);
   protected readonly thinking = signal(false);
+  protected readonly difficulty = signal<Difficulty>('medium');
+  protected readonly difficultyLevels: Difficulty[] = ['easy', 'medium', 'hard'];
+
+  protected setDifficulty(difficulty: Difficulty): void {
+    this.difficulty.set(difficulty);
+    this.resetGame();
+  }
 
   protected play(index: number): void {
     if (this.status() !== 'playing' || this.thinking() || this.board()[index]) return;
@@ -113,7 +126,7 @@ export class TicTacToe {
     this.thinking.set(true);
     setTimeout(() => {
       const afterComputer = this.board().slice();
-      const move = computerMove(afterComputer);
+      const move = computerMove(afterComputer, this.difficulty());
       afterComputer[move] = 'O';
       this.board.set(afterComputer);
       this.thinking.set(false);

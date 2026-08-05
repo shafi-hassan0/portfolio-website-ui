@@ -1,4 +1,17 @@
 <div class="ttt">
+  <div class="difficulty-row">
+    @for (level of difficultyLevels; track level) {
+      <button
+        type="button"
+        class="difficulty-btn"
+        [class.active]="difficulty() === level"
+        (click)="setDifficulty(level)"
+      >
+        {{ level }}
+      </button>
+    }
+  </div>
+
   <p class="status-line">
     @switch (status()) {
       @case ('playing') {
