@@ -2,7 +2,10 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { Slider } from '../../slider/slider';
 import { Slide } from '../../slider/slide';
 import { Modal } from '../../shared/modal/modal';
-import { ExperienceService, Experience as ExperienceModel } from '../../core/services/experience.service';
+import {
+  ExperienceService,
+  Experience as ExperienceModel,
+} from '../../core/services/experience.service';
 import { environment } from '../../../environments/environment';
 
 @Component({

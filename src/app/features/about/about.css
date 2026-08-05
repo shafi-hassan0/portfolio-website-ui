@@ -100,7 +100,9 @@
   padding: 2rem;
   transform-style: preserve-3d;
   transform-origin: left center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .cover-book:hover {
@@ -215,7 +217,11 @@
   border: 2px solid #c8996b;
   color: #8a5a34;
   font-weight: 700;
-  transition: background 0.25s, color 0.25s, transform 0.25s, border-color 0.25s;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s,
+    border-color 0.25s;
 }
 
 .timeline-item.active .timeline-dot {
@@ -269,7 +275,10 @@
   color: #5c3a24;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s;
 }
 
 .page-nav:hover:not(:disabled) {

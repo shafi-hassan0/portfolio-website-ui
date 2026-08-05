@@ -1,6 +1,8 @@
 <div class="modal-backdrop" (click)="onBackdropClick()">
   <div class="modal-card" (click)="$event.stopPropagation()">
-    <button type="button" class="modal-close" (click)="closed.emit()" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" (click)="closed.emit()" aria-label="Close">
+      &times;
+    </button>
 
     @if (title()) {
       <h2 class="modal-title">{{ title() }}</h2>

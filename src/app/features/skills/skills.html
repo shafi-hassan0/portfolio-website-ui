@@ -12,18 +12,17 @@
   } @else {
     <div class="carousel-wrap">
       <div class="grid-slider">
-
         <button
           class="nav-btn previous"
           (click)="previousPage()"
           [disabled]="isFirst()"
-          aria-label="Previous">
+          aria-label="Previous"
+        >
           ❮
         </button>
 
         <div class="pages-overflow">
           <div class="pages-container" [ngStyle]="pagesContainerStyle()">
-
             @for (page of pages(); track $index) {
               <div class="page-slide" [ngStyle]="getPageStyle()">
                 <div class="skill-grid">
@@ -38,15 +37,10 @@
                 </div>
               </div>
             }
-
           </div>
         </div>
 
-        <button
-          class="nav-btn next"
-          (click)="nextPage()"
-          [disabled]="isLast()"
-          aria-label="Next">
+        <button class="nav-btn next" (click)="nextPage()" [disabled]="isLast()" aria-label="Next">
           ❯
         </button>
 
@@ -57,7 +51,6 @@
             }
           </div>
         }
-
       </div>
     </div>
   }
@@ -66,7 +59,8 @@
     <app-modal [title]="skill.name" (closed)="closeModal()">
       <p class="modal-description">{{ skill.description }}</p>
       <p class="modal-meta">
-        {{ skill.yearsExperience }} {{ skill.yearsExperience === 1 ? 'year' : 'years' }} of experience
+        {{ skill.yearsExperience }} {{ skill.yearsExperience === 1 ? 'year' : 'years' }} of
+        experience
       </p>
 
       <h3 class="modal-section-title">Projects</h3>

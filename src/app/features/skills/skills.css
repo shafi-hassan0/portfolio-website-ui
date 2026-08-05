@@ -75,7 +75,9 @@
   padding: 1.25rem 0.75rem;
   color: #402a1c;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .skill-card:hover {
@@ -123,7 +125,10 @@
   width: 2.5rem;
   height: 2.5rem;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    opacity 0.2s;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -156,7 +161,9 @@
   height: 0.5rem;
   border-radius: 50%;
   background: #d8c3a5;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 .dot.active {

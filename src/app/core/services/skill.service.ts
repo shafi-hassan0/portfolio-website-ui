@@ -7,13 +7,7 @@ import type { Project } from './project.service';
 import type { Experience } from './experience.service';
 
 export type SkillType =
-  | 'language'
-  | 'framework'
-  | 'library'
-  | 'database'
-  | 'tool'
-  | 'platform'
-  | 'soft-skill';
+  'language' | 'framework' | 'library' | 'database' | 'tool' | 'platform' | 'soft-skill';
 
 export interface Skill {
   _id: string;

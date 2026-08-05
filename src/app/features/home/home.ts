@@ -32,8 +32,22 @@ interface FurnitureItem {
 })
 export class Home {
   protected readonly wallItems: DeskItem[] = [
-    { route: '/education', label: 'Education', icon: 'frame-diploma', x: 38.75, y: 21.25, skew: -24 },
-    { route: '/certifications', label: 'Certifications', icon: 'frame-cert', x: 60, y: 21.25, skew: 24 },
+    {
+      route: '/education',
+      label: 'Education',
+      icon: 'frame-diploma',
+      x: 38.75,
+      y: 21.25,
+      skew: -24,
+    },
+    {
+      route: '/certifications',
+      label: 'Certifications',
+      icon: 'frame-cert',
+      x: 60,
+      y: 21.25,
+      skew: 24,
+    },
   ];
 
   /**

@@ -12,7 +12,13 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Slide } from './slide';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardImage, MatCardContent } from '@angular/material/card';
+import {
+  MatCard,
+  MatCardHeader,
+  MatCardTitle,
+  MatCardImage,
+  MatCardContent,
+} from '@angular/material/card';
 
 @Component({
   selector: 'app-slider',

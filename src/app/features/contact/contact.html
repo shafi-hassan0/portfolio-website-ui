@@ -1,18 +1,22 @@
 @if (toast(); as t) {
-  <div class="toast" [class.success]="t.type === 'success'" [class.error]="t.type === 'error'" role="alert">
+  <div
+    class="toast"
+    [class.success]="t.type === 'success'"
+    [class.error]="t.type === 'error'"
+    role="alert"
+  >
     <span class="toast-icon">{{ t.type === 'success' ? '✓' : '⚠' }}</span>
     <span class="toast-message">{{ t.message }}</span>
-    <button type="button" class="toast-close" (click)="dismissToast()" aria-label="Dismiss">&times;</button>
+    <button type="button" class="toast-close" (click)="dismissToast()" aria-label="Dismiss">
+      &times;
+    </button>
   </div>
 }
 
 <section class="page">
   <div class="intro">
     <h1>Let's Work Together</h1>
-    <p>
-      Have a project, job opportunity, or just want to chat?
-      I'd love to hear from you.
-    </p>
+    <p>Have a project, job opportunity, or just want to chat? I'd love to hear from you.</p>
 
     <div class="contact-info">
       <a href="tel:8042125086">📞 (804) 212-5086</a>
@@ -22,7 +26,6 @@
 
   <div class="contact-card">
     <form (ngSubmit)="sendEmail()">
-
       <div class="field">
         <label for="name">Name</label>
         <input

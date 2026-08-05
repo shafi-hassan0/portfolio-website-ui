@@ -27,9 +27,7 @@ export class StoryChapterService {
   private baseUrl = `${environment.apiBaseUrl}/story-chapters`;
 
   getAll() {
-    return this.http
-      .get<ApiResponse<StoryChapter[]>>(this.baseUrl)
-      .pipe(map((res) => res.data));
+    return this.http.get<ApiResponse<StoryChapter[]>>(this.baseUrl).pipe(map((res) => res.data));
   }
 
   getById(id: string) {

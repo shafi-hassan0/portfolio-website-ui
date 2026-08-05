@@ -20,8 +20,6 @@ export class CertificationService {
   private baseUrl = `${environment.apiBaseUrl}/certifications`;
 
   getAll() {
-    return this.http
-      .get<ApiResponse<Certification[]>>(this.baseUrl)
-      .pipe(map((res) => res.data));
+    return this.http.get<ApiResponse<Certification[]>>(this.baseUrl).pipe(map((res) => res.data));
   }
 }

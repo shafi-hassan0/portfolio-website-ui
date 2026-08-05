@@ -1,5 +1,9 @@
 <div class="relative h-full w-full">
   @for (layer of layers(); track layer.key) {
-    <div class="room-layer absolute inset-0" [style.z-index]="layer.zIndex" [innerHTML]="layer.html"></div>
+    <div
+      class="room-layer absolute inset-0"
+      [style.z-index]="layer.zIndex"
+      [innerHTML]="layer.html"
+    ></div>
   }
 </div>

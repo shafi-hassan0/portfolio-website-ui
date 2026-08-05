@@ -1,6 +1,5 @@
 <section class="page">
   @if (!opened()) {
-
     <div class="intro-cover">
       <h1>About Me</h1>
       <p>A chapter-by-chapter look at how I became a software engineer.</p>
@@ -13,103 +12,98 @@
         <span class="cover-paper-line"></span>
         <span class="cover-paper-line short"></span>
       </div>
-      <button
-        type="button"
-        class="cover-book"
-        [class.opening]="opening()"
-        (click)="openBook()"
-      >
+      <button type="button" class="cover-book" [class.opening]="opening()" (click)="openBook()">
         <span class="cover-title">My Journey in Tech</span>
       </button>
     </div>
   }
 
   @if (opened()) {
-  <div class="intro">
-    <h1>My Life Story</h1>
-    <p>A chapter-by-chapter look at how I became a software engineer.</p>
-  </div>
+    <div class="intro">
+      <h1>My Life Story</h1>
+      <p>A chapter-by-chapter look at how I became a software engineer.</p>
+    </div>
 
-  @if (loading()) {
-    <p class="status">Loading the story...</p>
-  } @else if (chapters().length === 0) {
-    <p class="status">No chapters have been published yet.</p>
-  } @else {
-    <!-- Chapter timeline: click any node to jump straight to that chapter -->
-    <ol class="timeline">
-      @for (chapter of chapters(); track chapter._id; let i = $index) {
-        <li class="timeline-item" [class.active]="i === activeIndex()">
-          <button
-            type="button"
-            class="timeline-node"
-            [attr.aria-current]="i === activeIndex() ? 'step' : null"
-            (click)="goToChapter(i)"
-          >
-            <span class="timeline-dot">{{ chapter.chapterNumber }}</span>
-            <span class="timeline-label">
-              <span class="timeline-title">{{ chapter.title }}</span>
-              <span class="timeline-dates">{{ dateRange(chapter) }}</span>
-            </span>
-          </button>
-        </li>
-      }
-    </ol>
+    @if (loading()) {
+      <p class="status">Loading the story...</p>
+    } @else if (chapters().length === 0) {
+      <p class="status">No chapters have been published yet.</p>
+    } @else {
+      <!-- Chapter timeline: click any node to jump straight to that chapter -->
+      <ol class="timeline">
+        @for (chapter of chapters(); track chapter._id; let i = $index) {
+          <li class="timeline-item" [class.active]="i === activeIndex()">
+            <button
+              type="button"
+              class="timeline-node"
+              [attr.aria-current]="i === activeIndex() ? 'step' : null"
+              (click)="goToChapter(i)"
+            >
+              <span class="timeline-dot">{{ chapter.chapterNumber }}</span>
+              <span class="timeline-label">
+                <span class="timeline-title">{{ chapter.title }}</span>
+                <span class="timeline-dates">{{ dateRange(chapter) }}</span>
+              </span>
+            </button>
+          </li>
+        }
+      </ol>
 
-    <!-- The open book page for the active chapter -->
-    <div class="book">
-      <button
-        type="button"
-        class="page-nav prev"
-        (click)="previous()"
-        [disabled]="isFirst()"
-        aria-label="Previous chapter"
-      >
-        &#10094;
-      </button>
+      <!-- The open book page for the active chapter -->
+      <div class="book">
+        <button
+          type="button"
+          class="page-nav prev"
+          (click)="previous()"
+          [disabled]="isFirst()"
+          aria-label="Previous chapter"
+        >
+          &#10094;
+        </button>
 
-      @for (chapter of [activeChapter()]; track chapter._id) {
-        <article class="page-leaf" [class.backward]="direction() === 'backward'">
-          @if (chapter.images.length > 0) {
-            <div class="page-image-gallery" [class.single]="chapter.images.length === 1">
-              @for (image of chapter.images; track image.url) {
-                <figure class="page-image-figure">
-                  <img
-                    class="page-image"
-                    [class.contain]="isLogoImage(image.url)"
-                    [src]="imageUrl(image.url)"
-                    [alt]="image.caption"
-                    (error)="hideBrokenImage($event)"
-                  />
-                  @if (image.caption) {
-                    <figcaption>{{ image.caption }}</figcaption>
-                  }
-                </figure>
+        @for (chapter of [activeChapter()]; track chapter._id) {
+          <article class="page-leaf" [class.backward]="direction() === 'backward'">
+            @if (chapter.images.length > 0) {
+              <div class="page-image-gallery" [class.single]="chapter.images.length === 1">
+                @for (image of chapter.images; track image.url) {
+                  <figure class="page-image-figure">
+                    <img
+                      class="page-image"
+                      [class.contain]="isLogoImage(image.url)"
+                      [src]="imageUrl(image.url)"
+                      [alt]="image.caption"
+                      (error)="hideBrokenImage($event)"
+                    />
+                    @if (image.caption) {
+                      <figcaption>{{ image.caption }}</figcaption>
+                    }
+                  </figure>
+                }
+              </div>
+            }
+
+            <div class="page-text">
+              <span class="page-chapter-number">Chapter {{ chapter.chapterNumber }}</span>
+              <h2>{{ chapter.title }}</h2>
+              <span class="page-dates">{{ dateRange(chapter) }}</span>
+
+              @for (paragraph of activeChapterParagraphs(); track $index) {
+                <p>{{ paragraph }}</p>
               }
             </div>
-          }
+          </article>
+        }
 
-          <div class="page-text">
-            <span class="page-chapter-number">Chapter {{ chapter.chapterNumber }}</span>
-            <h2>{{ chapter.title }}</h2>
-            <span class="page-dates">{{ dateRange(chapter) }}</span>
-
-            @for (paragraph of activeChapterParagraphs(); track $index) {
-              <p>{{ paragraph }}</p>
-            }
-          </div>
-        </article>
-      }
-
-      <button
-        type="button"
-        class="page-nav next"
-        (click)="next()"
-        [disabled]="isLast()"
-        aria-label="Next chapter"
-      >
-        &#10095;
-      </button>
-    </div>
-  }
+        <button
+          type="button"
+          class="page-nav next"
+          (click)="next()"
+          [disabled]="isLast()"
+          aria-label="Next chapter"
+        >
+          &#10095;
+        </button>
+      </div>
+    }
   }
 </section>

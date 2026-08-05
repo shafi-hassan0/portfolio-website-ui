@@ -22,8 +22,6 @@ export class EducationService {
   private baseUrl = `${environment.apiBaseUrl}/education`;
 
   getAll() {
-    return this.http
-      .get<ApiResponse<Education[]>>(this.baseUrl)
-      .pipe(map((res) => res.data));
+    return this.http.get<ApiResponse<Education[]>>(this.baseUrl).pipe(map((res) => res.data));
   }
 }

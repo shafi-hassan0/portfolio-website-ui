@@ -61,8 +61,7 @@ export class Contact {
 
         error: (err: HttpErrorResponse) => {
           const message =
-            err.error?.error?.message ??
-            'Failed to send message. Please try again later.';
+            err.error?.error?.message ?? 'Failed to send message. Please try again later.';
           this.showToast('error', message);
           this.sending = false;
         },

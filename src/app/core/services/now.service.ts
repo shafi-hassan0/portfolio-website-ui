@@ -18,8 +18,6 @@ export class NowService {
   private baseUrl = `${environment.apiBaseUrl}/now`;
 
   get() {
-    return this.http
-      .get<ApiResponse<NowUpdate>>(this.baseUrl)
-      .pipe(map((res) => res.data));
+    return this.http.get<ApiResponse<NowUpdate>>(this.baseUrl).pipe(map((res) => res.data));
   }
 }
