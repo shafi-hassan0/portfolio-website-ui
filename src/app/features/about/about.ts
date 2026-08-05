@@ -30,7 +30,32 @@ export class About implements OnInit {
     this.storyChapterService.getAll().subscribe((chapters) => {
       this.chapters.set(chapters);
       this.loading.set(false);
+      this.preloadChapterImages(chapters);
     });
+  }
+
+  /**
+   * Warms the browser's image cache for every chapter (not just the active one), so paging
+   * through the timeline feels instant instead of waiting on each chapter's own image request.
+   * Deferred to idle time so it never competes with the currently visible chapter's images.
+   */
+  private preloadChapterImages(chapters: StoryChapter[]): void {
+    const urls = chapters.flatMap((chapter) =>
+      chapter.images.map((image) => this.imageUrl(image.url)),
+    );
+
+    const run = () => {
+      for (const url of urls) {
+        const img = new Image();
+        img.src = url;
+      }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run);
+    } else {
+      setTimeout(run, 200);
+    }
   }
 
   protected goToChapter(index: number): void {
