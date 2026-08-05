@@ -3,6 +3,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { map } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import type { ApiResponse } from './api-response';
+import type { Project } from './project.service';
+import type { Experience } from './experience.service';
 
 export type SkillType =
   | 'language'
@@ -29,8 +31,8 @@ export interface Skill {
 }
 
 export interface SkillDetail extends Omit<Skill, 'relatedProjects' | 'relatedExperience'> {
-  relatedProjects: unknown[];
-  relatedExperience: unknown[];
+  relatedProjects: Project[];
+  relatedExperience: Experience[];
 }
 
 @Injectable({ providedIn: 'root' })

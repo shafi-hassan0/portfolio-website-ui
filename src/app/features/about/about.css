@@ -237,7 +237,7 @@
 
 .book {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
 }
 
@@ -245,6 +245,7 @@
   flex: 0 0 auto;
   width: 2.5rem;
   height: 2.5rem;
+  margin-top: 8rem;
   border-radius: 50%;
   background: #fdf6ec;
   border: 2px solid #c8996b;

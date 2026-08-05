@@ -6,6 +6,7 @@ import {
   computed,
   inject,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -21,6 +22,8 @@ import { MatCard, MatCardHeader, MatCardTitle, MatCardImage, MatCardContent } fr
 })
 export class Slider {
   slides = input.required<Slide[]>();
+  clickable = input(false);
+  slideClick = output<Slide>();
 
   private readonly viewport = viewChild.required<ElementRef<HTMLDivElement>>('viewport');
   private readonly destroyRef = inject(DestroyRef);
@@ -57,6 +60,10 @@ export class Slider {
 
   protected getSlideStyle() {
     return { width: `${this.containerWidth()}px` };
+  }
+
+  protected onCardClick(slide: Slide) {
+    if (this.clickable()) this.slideClick.emit(slide);
   }
 
   nextSlide() {

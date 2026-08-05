@@ -1,12 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Slider } from '../../slider/slider';
 import { Slide } from '../../slider/slide';
-import { ExperienceService } from '../../core/services/experience.service';
+import { Modal } from '../../shared/modal/modal';
+import { ExperienceService, Experience as ExperienceModel } from '../../core/services/experience.service';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-experience',
-  imports: [Slider],
+  imports: [Slider, Modal],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
 })
@@ -15,9 +16,12 @@ export class Experience implements OnInit {
 
   protected readonly loading = signal(true);
   protected readonly slides = signal<Slide[]>([]);
+  protected readonly experiences = signal<ExperienceModel[]>([]);
+  protected readonly selectedExperience = signal<ExperienceModel | null>(null);
 
   ngOnInit(): void {
     this.experienceService.getAll().subscribe((experiences) => {
+      this.experiences.set(experiences);
       this.slides.set(
         experiences.map((exp) => ({
           id: exp._id,
@@ -28,5 +32,14 @@ export class Experience implements OnInit {
       );
       this.loading.set(false);
     });
+  }
+
+  protected onSlideClick(slide: Slide): void {
+    const experience = this.experiences().find((exp) => exp._id === slide.id);
+    if (experience) this.selectedExperience.set(experience);
+  }
+
+  protected closeModal(): void {
+    this.selectedExperience.set(null);
   }
 }

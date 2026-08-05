@@ -18,7 +18,10 @@
                     class="slide"
                     [ngStyle]="getSlideStyle()">
 
-                    <mat-card appearance="outlined">
+                    <mat-card
+                        appearance="outlined"
+                        [class.clickable]="clickable()"
+                        (click)="onCardClick(slide)">
 
                         @if (slide.image) {
                             <img
@@ -39,7 +42,12 @@
                             </p>
 
                             @if (slide.link) {
-                                <a class="card-link" [href]="slide.link" target="_blank" rel="noopener noreferrer">
+                                <a
+                                    class="card-link"
+                                    [href]="slide.link"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    (click)="$event.stopPropagation()">
                                     {{ slide.linkLabel ?? 'View credential' }} &rarr;
                                 </a>
                             }

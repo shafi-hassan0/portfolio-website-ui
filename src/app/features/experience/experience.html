@@ -10,7 +10,25 @@
     <p class="status">No experience entries have been published yet.</p>
   } @else {
     <div class="carousel-wrap">
-      <app-slider [slides]="slides()"></app-slider>
+      <app-slider
+        [slides]="slides()"
+        [clickable]="true"
+        (slideClick)="onSlideClick($event)"
+      ></app-slider>
     </div>
+  }
+
+  @if (selectedExperience(); as exp) {
+    <app-modal [title]="exp.role + ' · ' + exp.company" (closed)="closeModal()">
+      @if (exp.responsibilities.length > 0) {
+        <ul class="responsibility-list">
+          @for (item of exp.responsibilities; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      } @else {
+        <p>No responsibilities listed for this role.</p>
+      }
+    </app-modal>
   }
 </section>
