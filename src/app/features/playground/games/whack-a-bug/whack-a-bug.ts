@@ -2,10 +2,11 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 
 const GRID_SIZE = 9;
 const GAME_DURATION_SECONDS = 45;
-const MIN_VISIBLE_MS = 600;
-const MAX_VISIBLE_MS = 1100;
-const MIN_GAP_MS = 300;
-const MAX_GAP_MS = 700;
+/** How long a bug stays up before hiding again — the bug's "speed": shorter is a fast, hard-to-hit bug. */
+const MIN_VISIBLE_MS = 350;
+const MAX_VISIBLE_MS = 1500;
+const MIN_GAP_MS = 250;
+const MAX_GAP_MS = 800;
 
 type GameState = 'idle' | 'playing' | 'finished';
 

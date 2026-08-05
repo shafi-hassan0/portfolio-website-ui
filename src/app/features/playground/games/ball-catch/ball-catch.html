@@ -1,0 +1,31 @@
+<div class="catch">
+  <div class="hud">
+    <div class="stat">
+      <span class="stat-label">Time</span>
+      <span class="stat-value">{{ timeLeft() }}s</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Caught</span>
+      <span class="stat-value">{{ score() }}</span>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas #canvas class="catch-canvas" (pointermove)="onPointerMove($event)"></canvas>
+
+    @if (state() === 'idle') {
+      <div class="overlay">
+        <button type="button" class="btn-primary" (click)="startGame()">Start Game</button>
+      </div>
+    }
+
+    @if (state() === 'finished') {
+      <div class="overlay">
+        <p>Time's up! You caught {{ score() }} ball{{ score() === 1 ? '' : 's' }}.</p>
+        <button type="button" class="btn-primary" (click)="startGame()">Play Again</button>
+      </div>
+    }
+  </div>
+
+  <p class="hint">Move your mouse (or finger) to slide the basket.</p>
+</div>

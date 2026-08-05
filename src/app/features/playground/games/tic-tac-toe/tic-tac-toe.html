@@ -1,0 +1,36 @@
+<div class="ttt">
+  <p class="status-line">
+    @switch (status()) {
+      @case ('playing') {
+        {{ thinking() ? "Computer's turn..." : 'Your turn (X)' }}
+      }
+      @case ('won') {
+        You win! 🎉
+      }
+      @case ('lost') {
+        Computer wins.
+      }
+      @case ('draw') {
+        It's a draw.
+      }
+    }
+  </p>
+
+  <div class="board">
+    @for (cell of board(); track $index; let i = $index) {
+      <button
+        type="button"
+        class="cell"
+        [class.win]="winningLine()?.includes(i)"
+        [disabled]="status() !== 'playing' || thinking() || !!cell"
+        (click)="play(i)"
+      >
+        {{ cell }}
+      </button>
+    }
+  </div>
+
+  @if (status() !== 'playing') {
+    <button type="button" class="btn-primary" (click)="resetGame()">Play Again</button>
+  }
+</div>

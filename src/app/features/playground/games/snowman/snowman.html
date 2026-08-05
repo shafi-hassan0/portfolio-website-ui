@@ -1,0 +1,43 @@
+<div class="snowman">
+  <p class="category">Category: {{ current().category }}</p>
+
+  <canvas #canvas class="snowman-canvas" width="240" height="260"></canvas>
+
+  <p class="chances">Chances left: {{ remainingChances() }} / {{ maxWrongGuesses }}</p>
+
+  <div class="word">
+    @for (letter of displayLetters(); track $index) {
+      @if (letter.char === ' ') {
+        <span class="letter-gap"></span>
+      } @else {
+        <span class="letter-box">{{ letter.revealed ? letter.char : '' }}</span>
+      }
+    }
+  </div>
+
+  @if (state() === 'won') {
+    <p class="result win">You got it! 🎉</p>
+  }
+  @if (state() === 'lost') {
+    <p class="result lose">Out of chances! The word was "{{ current().word }}".</p>
+  }
+
+  <div class="keyboard">
+    @for (letter of alphabet; track letter) {
+      <button
+        type="button"
+        class="key"
+        [class.correct]="guessed().has(letter) && current().word.includes(letter)"
+        [class.incorrect]="guessed().has(letter) && !current().word.includes(letter)"
+        [disabled]="guessed().has(letter) || state() !== 'playing'"
+        (click)="guess(letter)"
+      >
+        {{ letter }}
+      </button>
+    }
+  </div>
+
+  @if (state() !== 'playing') {
+    <button type="button" class="btn-primary" (click)="newWord()">New Word</button>
+  }
+</div>

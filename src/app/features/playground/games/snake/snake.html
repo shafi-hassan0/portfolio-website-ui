@@ -1,0 +1,62 @@
+<div class="snake-game">
+  <div class="hud">
+    <div class="stat">
+      <span class="stat-label">Score</span>
+      <span class="stat-value">{{ score() }}</span>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas #canvas class="snake-canvas"></canvas>
+
+    @if (state() === 'idle') {
+      <div class="overlay">
+        <button type="button" class="btn-primary" (click)="startGame()">Start Game</button>
+      </div>
+    }
+
+    @if (state() === 'finished') {
+      <div class="overlay">
+        <p>Game over! You scored {{ score() }}.</p>
+        <button type="button" class="btn-primary" (click)="startGame()">Play Again</button>
+      </div>
+    }
+  </div>
+
+  <div class="dpad">
+    <button
+      type="button"
+      class="dpad-btn dpad-up"
+      (click)="setDirection({ x: 0, y: -1 })"
+      aria-label="Up"
+    >
+      &#9650;
+    </button>
+    <button
+      type="button"
+      class="dpad-btn dpad-left"
+      (click)="setDirection({ x: -1, y: 0 })"
+      aria-label="Left"
+    >
+      &#9664;
+    </button>
+    <button
+      type="button"
+      class="dpad-btn dpad-right"
+      (click)="setDirection({ x: 1, y: 0 })"
+      aria-label="Right"
+    >
+      &#9654;
+    </button>
+    <button
+      type="button"
+      class="dpad-btn dpad-down"
+      (click)="setDirection({ x: 0, y: 1 })"
+      aria-label="Down"
+    >
+      &#9660;
+    </button>
+  </div>
+
+  <p class="hint">Use arrow keys or the buttons below to steer.</p>
+</div>
