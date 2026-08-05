@@ -1,7 +1,140 @@
 <ng-template #deskIcon let-icon="icon">
   @switch (icon) {
+    @case ('book') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <rect
+          x="14"
+          y="10"
+          width="36"
+          height="44"
+          rx="3"
+          fill="#7c4a2d"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <rect x="14" y="10" width="8" height="44" rx="2" fill="#5c3620" />
+        <line x1="26" y1="20" x2="44" y2="20" stroke="#d8b98c" stroke-width="1.5" />
+        <line x1="26" y1="26" x2="44" y2="26" stroke="#d8b98c" stroke-width="1.5" />
+        <line x1="26" y1="32" x2="38" y2="32" stroke="#d8b98c" stroke-width="1.5" />
+      </svg>
+    }
+    @case ('laptop') {
+      <svg viewBox="0 0 64 64" class="h-14 w-14">
+        <rect
+          x="12"
+          y="14"
+          width="40"
+          height="26"
+          rx="2"
+          fill="#2b2b2b"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <rect x="16" y="18" width="32" height="18" fill="#0f172a" />
+        <path
+          d="M20 24 L26 30 L20 36"
+          stroke="#38bdf8"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <line
+          x1="30"
+          y1="36"
+          x2="40"
+          y2="36"
+          stroke="#38bdf8"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M6 44 L58 44 L52 50 L12 50 Z"
+          fill="#3f3f3f"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </svg>
+    }
+    @case ('resume') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M16 8 H40 L48 16 V56 H16 Z"
+          fill="#f8fafc"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path d="M40 8 V16 H48 Z" fill="#cbd5e1" />
+        <line x1="21" y1="26" x2="43" y2="26" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="32" x2="43" y2="32" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="38" x2="37" y2="38" stroke="#94a3b8" stroke-width="2" />
+        <line x1="21" y1="46" x2="43" y2="46" stroke="#94a3b8" stroke-width="2" />
+      </svg>
+    }
+    @case ('mug') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M16 22 H42 V44 Q42 52 34 52 H24 Q16 52 16 44 Z"
+          fill="#f8fafc"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M42 28 H48 Q52 28 52 34 Q52 40 48 40 H42"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M20 16 Q22 12 20 8"
+          stroke="#c4b5a5"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M28 16 Q30 12 28 8"
+          stroke="#c4b5a5"
+          stroke-width="2"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+    }
+    @case ('pen-cup') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path d="M16 26 H48 L44 52 H20 Z" fill="#57534e" stroke="currentColor" stroke-width="2" />
+        <line
+          x1="24"
+          y1="10"
+          x2="26"
+          y2="28"
+          stroke="#38bdf8"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <line
+          x1="32"
+          y1="6"
+          x2="32"
+          y2="28"
+          stroke="#fbbf24"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <line
+          x1="40"
+          y1="12"
+          x2="38"
+          y2="28"
+          stroke="#34d399"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </svg>
+    }
     @case ('frame-cert') {
-      <svg viewBox="0 0 64 64" class="h-9 w-9 md:h-20 md:w-20">
+      <svg viewBox="0 0 64 64" class="h-20 w-20">
         <rect
           x="4"
           y="4"
@@ -42,7 +175,7 @@
       </svg>
     }
     @case ('frame-diploma') {
-      <svg viewBox="0 0 64 64" class="h-9 w-9 md:h-20 md:w-20">
+      <svg viewBox="0 0 64 64" class="h-20 w-20">
         <rect
           x="4"
           y="4"
@@ -93,21 +226,119 @@
         />
       </svg>
     }
+    @case ('card-box') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M10 30 L54 30 L50 54 H14 Z"
+          fill="#5b3a29"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <rect
+          x="24"
+          y="14"
+          width="20"
+          height="20"
+          rx="1"
+          fill="#f8fafc"
+          stroke="currentColor"
+          stroke-width="1.5"
+          transform="rotate(-6 34 24)"
+        />
+        <rect
+          x="20"
+          y="18"
+          width="20"
+          height="20"
+          rx="1"
+          fill="#f1f5f9"
+          stroke="currentColor"
+          stroke-width="1.5"
+          transform="rotate(4 30 28)"
+        />
+      </svg>
+    }
+    @case ('envelope') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <rect
+          x="8"
+          y="16"
+          width="48"
+          height="34"
+          rx="2"
+          fill="#f8fafc"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M8 18 L32 38 L56 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    }
+    @case ('controller') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M16 24 H48 Q56 24 56 34 V40 Q56 48 48 48 Q42 48 40 42 H24 Q22 48 16 48 Q8 48 8 40 V34 Q8 24 16 24 Z"
+          fill="#374151"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <line
+          x1="18"
+          y1="34"
+          x2="18"
+          y2="42"
+          stroke="#9ca3af"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <line
+          x1="14"
+          y1="38"
+          x2="22"
+          y2="38"
+          stroke="#9ca3af"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <circle cx="42" cy="33" r="2.5" fill="#f87171" />
+        <circle cx="48" cy="39" r="2.5" fill="#34d399" />
+      </svg>
+    }
+    @case ('sticky-note') {
+      <svg viewBox="0 0 64 64" class="h-10 w-10">
+        <path
+          d="M12 12 H52 V44 L44 52 H12 Z"
+          fill="#fde047"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path d="M44 44 H52 L44 52 Z" fill="#facc15" />
+        <line x1="18" y1="22" x2="44" y2="22" stroke="#a16207" stroke-width="2" />
+        <line x1="18" y1="30" x2="44" y2="30" stroke="#a16207" stroke-width="2" />
+        <line x1="18" y1="38" x2="34" y2="38" stroke="#a16207" stroke-width="2" />
+      </svg>
+    }
   }
 </ng-template>
 
-<!-- An isometric room corner, desk and chair facing the viewer -->
+<!-- Desktop: an isometric room corner, desk and chair facing the viewer -->
 <section
-  class="flex min-h-screen flex-col bg-gradient-to-b from-[#f6e2c8] to-[#e7b98d] text-[#5c3a24]"
+  class="hidden bg-gradient-to-b from-[#f6e2c8] to-[#e7b98d] text-[#5c3a24] md:flex md:min-h-screen md:flex-col"
 >
-  <div class="px-4 pb-2 pt-6 text-center md:px-8 md:pt-8">
-    <h1 class="text-xl font-semibold tracking-tight md:text-2xl">Shafi's Portfolio</h1>
-    <p class="mt-1 text-xs text-[#8a5a34] md:text-sm">
-      Tap around the room to explore
+  <div class="px-8 pb-2 pt-8 text-center">
+    <h1 class="text-2xl font-semibold tracking-tight">Shafi's Portfolio</h1>
+    <p class="mt-1 text-sm text-[#8a5a34]">
+      Click around the room to explore, hover to see what's what
     </p>
   </div>
 
-  <div class="flex flex-1 items-center justify-center overflow-hidden px-3 md:px-8">
+  <div class="flex flex-1 items-center justify-center overflow-hidden px-8">
     <div class="relative aspect-[16/9] w-full max-h-full mx-auto xl:max-w-4xl 2xl:max-w-5xl">
       <app-room-scene class="absolute inset-0 block h-full w-full" />
 
@@ -710,5 +941,44 @@
         </a>
       }
     </div>
+  </div>
+</section>
+
+<!-- Mobile: phone home-screen variant, with the desktop room scene faded in behind it -->
+<section
+  class="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#f6e2c8] to-[#e7b98d] px-6 py-10 text-[#5c3a24] md:hidden"
+>
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true" inert>
+    <div
+      class="absolute left-1/2 top-1/2 aspect-[16/9] min-h-full min-w-full -translate-x-1/2 -translate-y-1/2 opacity-35"
+    >
+      <app-room-scene class="absolute inset-0 block h-full w-full" />
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#f6e2c8]/10 via-transparent to-[#e7b98d]/60"
+    ></div>
+  </div>
+
+  <div class="relative z-10 text-center">
+    <h1 class="text-xl font-semibold tracking-tight">Shafi's Portfolio</h1>
+    <p class="mt-1 text-xs text-[#8a5a34]">Tap an icon to explore</p>
+  </div>
+
+  <div class="relative z-10 mt-8 grid grid-cols-3 gap-x-4 gap-y-8">
+    @for (item of allItems; track item.route) {
+      <a [routerLink]="item.route" class="group flex flex-col items-center gap-2">
+        <span
+          [class]="
+            'flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-300/90 shadow-md backdrop-blur-sm transition-transform duration-200 group-active:scale-95 group-hover:bg-neutral-400 ' +
+            (item.icon === 'frame-diploma' || item.icon === 'frame-cert'
+              ? '[&_svg]:h-11 [&_svg]:w-11'
+              : '')
+          "
+        >
+          <ng-container *ngTemplateOutlet="deskIcon; context: { icon: item.icon }" />
+        </span>
+        <span class="text-center text-xs font-medium">{{ item.label }}</span>
+      </a>
+    }
   </div>
 </section>

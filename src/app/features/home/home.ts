@@ -50,8 +50,91 @@ export class Home {
     },
   ];
 
+  /**
+   * Hand-drawn isometric objects on the desk (laptop, pencil cup, card box, book, sticky
+   * notes), rendered directly in the room's own coordinate space rather than through the
+   * generic flat-icon loop, so they can be angled to match the desk's perspective.
+   */
+  private readonly projectsItem: DeskItem = {
+    route: '/projects',
+    label: 'Projects',
+    icon: 'laptop',
+    x: 46.13,
+    y: 40.13,
+    scale: 1.4,
+  };
+  private readonly skillsItem: DeskItem = {
+    route: '/skills',
+    label: 'Skills',
+    icon: 'pen-cup',
+    x: 57.25,
+    y: 38.25,
+    scale: 0.8,
+  };
+  private readonly experienceItem: DeskItem = {
+    route: '/experience',
+    label: 'Experience',
+    icon: 'card-box',
+    x: 47.5,
+    y: 35.13,
+    scale: 0.7,
+  };
+  private readonly aboutItem: DeskItem = {
+    route: '/about',
+    label: 'About Me',
+    icon: 'book',
+    x: 54.5,
+    y: 34.5,
+    scale: 0.8,
+  };
+  private readonly nowItem: DeskItem = {
+    route: '/now',
+    label: 'Now',
+    icon: 'mug',
+    x: 52.5,
+    y: 39.0,
+    scale: 0.8,
+  };
+  private readonly playgroundItem: DeskItem = {
+    route: '/playground',
+    label: 'Playground',
+    icon: 'controller',
+    x: 41.3,
+    y: 46.1,
+    scale: 0.75,
+  };
+  private readonly resumeItem: DeskItem = {
+    route: '/resume',
+    label: 'Resume',
+    icon: 'resume',
+    x: 39.28,
+    y: 45.7,
+    scale: 0.9,
+  };
+  private readonly contactItem: DeskItem = {
+    route: '/contact',
+    label: 'Contact',
+    icon: 'envelope',
+    x: 33.93,
+    y: 49.06,
+    scale: 0.8,
+  };
+
   /** All hand-drawn now — nothing left in the generic flat-icon loop. */
   protected readonly deskItems: DeskItem[] = [];
+
+  protected readonly allItems: DeskItem[] = [
+    ...this.wallItems,
+    this.projectsItem,
+    this.skillsItem,
+    this.experienceItem,
+    this.aboutItem,
+    this.nowItem,
+    this.playgroundItem,
+    this.resumeItem,
+    this.contactItem,
+    ...this.deskItems,
+  ];
 
   /**
    * Tooltips for the hand-drawn furniture objects render in a single shared overlay layer
