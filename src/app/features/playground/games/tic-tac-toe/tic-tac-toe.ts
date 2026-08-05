@@ -23,6 +23,12 @@ const OPTIMAL_MOVE_CHANCE: Record<Difficulty, number> = {
   hard: 0.9,
 };
 
+/**
+ * Checks the board for a completed three-in-a-row line.
+ *
+ * @param board - The current board state.
+ * @returns The winning player and the winning line's cell indices, or `null` if there is no winner yet.
+ */
 function getWinner(board: Cell[]): { winner: 'X' | 'O'; line: number[] } | null {
   for (const line of LINES) {
     const [a, b, c] = line;
@@ -33,6 +39,12 @@ function getWinner(board: Cell[]): { winner: 'X' | 'O'; line: number[] } | null 
   return null;
 }
 
+/**
+ * Finds every empty cell on the board.
+ *
+ * @param board - The current board state.
+ * @returns The indices of all unoccupied cells.
+ */
 function emptyCells(board: Cell[]): number[] {
   return board.reduce<number[]>((acc, cell, i) => {
     if (!cell) acc.push(i);
@@ -40,6 +52,14 @@ function emptyCells(board: Cell[]): number[] {
   }, []);
 }
 
+/**
+ * Recursively scores a board position via the minimax algorithm, assuming both
+ * players play optimally from here on.
+ *
+ * @param board - The board state to evaluate.
+ * @param player - The player whose move is being simulated next.
+ * @returns 10 if 'O' wins this line of play, -10 if 'X' wins, 0 for a draw.
+ */
 function minimax(board: Cell[], player: 'X' | 'O'): number {
   const winner = getWinner(board);
   if (winner) return winner.winner === 'O' ? 10 : -10;
@@ -56,6 +76,12 @@ function minimax(board: Cell[], player: 'X' | 'O'): number {
   return player === 'O' ? Math.max(...scores) : Math.min(...scores);
 }
 
+/**
+ * Picks the best available move for the computer ('O') using minimax.
+ *
+ * @param board - The current board state.
+ * @returns The index of the optimal cell to play.
+ */
 function optimalMove(board: Cell[]): number {
   const available = emptyCells(board);
   let bestScore = -Infinity;
@@ -74,7 +100,14 @@ function optimalMove(board: Cell[]): number {
   return move;
 }
 
-/** Plays the optimal move with a probability set by difficulty; otherwise picks a random, non-optimal move. */
+/**
+ * Picks the computer's next move, playing optimally with a probability set by
+ * difficulty and otherwise choosing a random, non-optimal move.
+ *
+ * @param board - The current board state.
+ * @param difficulty - The selected difficulty level, controlling how often the optimal move is played.
+ * @returns The index of the cell the computer will play.
+ */
 function computerMove(board: Cell[], difficulty: Difficulty): number {
   const optimal = optimalMove(board);
   if (Math.random() < OPTIMAL_MOVE_CHANCE[difficulty]) return optimal;

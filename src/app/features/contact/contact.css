@@ -39,6 +39,21 @@
   font-weight: 500;
 }
 
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a8764f;
+}
+
 .contact-card {
   background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(12px);

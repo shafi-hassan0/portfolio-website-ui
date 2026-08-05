@@ -36,10 +36,23 @@ const KEY_DIRECTIONS: Record<string, Point> = {
   d: RIGHT,
 };
 
+/**
+ * Checks whether two directions are directly opposite each other.
+ *
+ * @param a - The first direction.
+ * @param b - The second direction.
+ * @returns `true` if `a` and `b` point in opposite directions.
+ */
 function isOpposite(a: Point, b: Point): boolean {
   return a.x === -b.x && a.y === -b.y;
 }
 
+/**
+ * Picks a random grid cell that isn't already occupied.
+ *
+ * @param occupied - The cells that must be avoided (e.g. the snake's current body).
+ * @returns A random unoccupied cell.
+ */
 function randomEmptyCell(occupied: Point[]): Point {
   let cell: Point;
   do {

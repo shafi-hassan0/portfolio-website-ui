@@ -10,6 +10,13 @@ const MAX_GAP_MS = 800;
 
 type GameState = 'idle' | 'playing' | 'finished';
 
+/**
+ * Returns a random integer between `min` and `max`, inclusive.
+ *
+ * @param min - The lower bound (inclusive).
+ * @param max - The upper bound (inclusive).
+ * @returns A random integer in the range [min, max].
+ */
 function randomBetween(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }

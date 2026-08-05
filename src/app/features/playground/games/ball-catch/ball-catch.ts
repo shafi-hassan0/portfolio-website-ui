@@ -28,6 +28,13 @@ const MIN_SPAWN_GAP_MS = 450;
 const MAX_SPAWN_GAP_MS = 900;
 const BALL_COLORS = ['#dc2626', '#2563eb', '#16a34a', '#f5c518', '#7c3aed', '#ea580c'];
 
+/**
+ * Returns a random floating-point number between `min` and `max`.
+ *
+ * @param min - The lower bound (inclusive).
+ * @param max - The upper bound (exclusive).
+ * @returns A random number in the range [min, max).
+ */
 function randomBetween(min: number, max: number): number {
   return Math.random() * (max - min) + min;
 }

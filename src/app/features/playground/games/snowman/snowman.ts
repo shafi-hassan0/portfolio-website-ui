@@ -133,10 +133,23 @@ const WORD_BANK: WordEntry[] = [
   ...SUPERHEROES.map((word) => ({ word, category: 'Superheroes' })),
 ];
 
+/**
+ * Picks a random word/category pair from the word bank.
+ *
+ * @returns A randomly selected word entry.
+ */
 function pickWord(): WordEntry {
   return WORD_BANK[Math.floor(Math.random() * WORD_BANK.length)];
 }
 
+/**
+ * Draws a filled, stroked circle — used for the snowman's body segments.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x - The circle's center x-coordinate.
+ * @param y - The circle's center y-coordinate.
+ * @param r - The circle's radius.
+ */
 function drawCircle(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -144,6 +157,14 @@ function drawCircle(ctx: CanvasRenderingContext2D, x: number, y: number, r: numb
   ctx.stroke();
 }
 
+/**
+ * Draws a small filled dot — used for the snowman's eyes and mouth.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x - The dot's center x-coordinate.
+ * @param y - The dot's center y-coordinate.
+ * @param r - The dot's radius.
+ */
 function drawDot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number): void {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -151,6 +172,15 @@ function drawDot(ctx: CanvasRenderingContext2D, x: number, y: number, r: number)
   ctx.fill();
 }
 
+/**
+ * Draws a straight stroked line between two points.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x1 - The starting point's x-coordinate.
+ * @param y1 - The starting point's y-coordinate.
+ * @param x2 - The ending point's x-coordinate.
+ * @param y2 - The ending point's y-coordinate.
+ */
 function drawLine(
   ctx: CanvasRenderingContext2D,
   x1: number,
@@ -164,6 +194,13 @@ function drawLine(
   ctx.stroke();
 }
 
+/**
+ * Draws the snowman's carrot nose.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x - The nose's anchor x-coordinate.
+ * @param y - The nose's anchor y-coordinate.
+ */
 function drawNose(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.beginPath();
   ctx.moveTo(x, y);
@@ -174,6 +211,13 @@ function drawNose(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.fill();
 }
 
+/**
+ * Draws the snowman's mouth as a row of three dots.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x - The mouth's center x-coordinate.
+ * @param y - The mouth's center y-coordinate.
+ */
 function drawMouth(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.fillStyle = '#5c3a24';
   for (let i = 0; i < 3; i++) {
@@ -181,6 +225,13 @@ function drawMouth(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   }
 }
 
+/**
+ * Draws the snowman's top hat.
+ *
+ * @param ctx - The canvas rendering context to draw into.
+ * @param x - The hat's anchor x-coordinate.
+ * @param y - The hat's anchor y-coordinate.
+ */
 function drawHat(ctx: CanvasRenderingContext2D, x: number, y: number): void {
   ctx.fillStyle = '#1c1917';
   ctx.fillRect(x - 22, y, 44, 4);
