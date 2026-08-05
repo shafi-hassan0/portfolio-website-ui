@@ -1,8 +1,29 @@
 <section class="page">
-  <div class="badge">🚧 In Progress</div>
-  <h1>Playground</h1>
-  <p>
-    This is where I'll drop experiments, demos, and side projects that don't belong anywhere else.
-    Still under construction — check back soon.
-  </p>
+  <div class="intro">
+    <h1>Playground</h1>
+    <p>Little experiments and games. Click a card to play.</p>
+  </div>
+
+  <div class="game-grid">
+    @for (game of games; track game.id) {
+      <button type="button" class="game-card" (click)="selectGame(game)">
+        <span class="game-icon">{{ game.icon }}</span>
+        <span class="game-title">{{ game.title }}</span>
+        <span class="game-description">{{ game.description }}</span>
+      </button>
+    }
+  </div>
 </section>
+
+@if (selectedGame(); as game) {
+  <app-modal [title]="game.title" size="large" (closed)="closeGame()">
+    @switch (game.id) {
+      @case ('paint') {
+        <app-paint></app-paint>
+      }
+      @case ('whack-a-bug') {
+        <app-whack-a-bug></app-whack-a-bug>
+      }
+    }
+  </app-modal>
+}

@@ -1,0 +1,130 @@
+<div class="whack">
+  <div class="hud">
+    <div class="stat">
+      <span class="stat-label">Time</span>
+      <span class="stat-value">{{ timeLeft() }}s</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Hits</span>
+      <span class="stat-value">{{ score() }}</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    @for (cell of cells; track cell) {
+      <button
+        type="button"
+        class="hole"
+        [disabled]="state() !== 'playing'"
+        (click)="whack(cell)"
+        aria-label="Whack"
+      >
+        @if (activeCell() === cell) {
+          <svg viewBox="0 0 64 64" class="bug">
+            <ellipse
+              cx="32"
+              cy="38"
+              rx="20"
+              ry="18"
+              fill="#dc2626"
+              stroke="#450a0a"
+              stroke-width="2"
+            />
+            <line x1="32" y1="21" x2="32" y2="55" stroke="#450a0a" stroke-width="2" />
+            <circle cx="32" cy="15" r="9" fill="#1c1917" />
+            <line
+              x1="27"
+              y1="8"
+              x2="21"
+              y2="2"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="21" cy="2" r="1.5" fill="#1c1917" />
+            <line
+              x1="37"
+              y1="8"
+              x2="43"
+              y2="2"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle cx="43" cy="2" r="1.5" fill="#1c1917" />
+            <circle cx="24" cy="30" r="3" fill="#1c1917" />
+            <circle cx="40" cy="30" r="3" fill="#1c1917" />
+            <circle cx="22" cy="44" r="3" fill="#1c1917" />
+            <circle cx="42" cy="44" r="3" fill="#1c1917" />
+            <circle cx="32" cy="50" r="3" fill="#1c1917" />
+            <line
+              x1="14"
+              y1="30"
+              x2="6"
+              y2="26"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              x1="12"
+              y1="38"
+              x2="4"
+              y2="38"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              x1="14"
+              y1="46"
+              x2="6"
+              y2="50"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              x1="50"
+              y1="30"
+              x2="58"
+              y2="26"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              x1="52"
+              y1="38"
+              x2="60"
+              y2="38"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              x1="50"
+              y1="46"
+              x2="58"
+              y2="50"
+              stroke="#1c1917"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        }
+      </button>
+    }
+  </div>
+
+  @if (state() === 'idle') {
+    <button type="button" class="btn-primary" (click)="startGame()">Start Game</button>
+  }
+
+  @if (state() === 'finished') {
+    <div class="result">
+      <p>Time's up! You hit {{ score() }} bug{{ score() === 1 ? '' : 's' }}.</p>
+      <button type="button" class="btn-primary" (click)="startGame()">Play Again</button>
+    </div>
+  }
+</div>

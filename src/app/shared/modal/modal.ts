@@ -9,6 +9,7 @@ import { Component, HostListener, input, output } from '@angular/core';
 })
 export class Modal {
   title = input<string>('');
+  size = input<'default' | 'large'>('default');
   closed = output<void>();
 
   @HostListener('document:keydown.escape')

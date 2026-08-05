@@ -1,0 +1,29 @@
+<div class="paint">
+  <div class="swatches">
+    @for (color of colors; track color.value) {
+      <button
+        type="button"
+        class="swatch"
+        [class.active]="activeColor() === color.value"
+        [style.background]="color.value"
+        [attr.aria-label]="color.name"
+        (click)="selectColor(color.value)"
+      ></button>
+    }
+  </div>
+
+  <canvas
+    #canvas
+    class="paint-canvas"
+    (pointerdown)="startDraw($event)"
+    (pointermove)="draw($event)"
+    (pointerup)="stopDraw()"
+    (pointerleave)="stopDraw()"
+    (pointercancel)="stopDraw()"
+  ></canvas>
+
+  <div class="actions">
+    <button type="button" class="btn-secondary" (click)="clearCanvas()">Clear</button>
+    <button type="button" class="btn-primary" (click)="savePicture()">Save Picture</button>
+  </div>
+</div>

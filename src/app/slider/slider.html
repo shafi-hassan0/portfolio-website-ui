@@ -15,6 +15,7 @@
           <mat-card
             appearance="outlined"
             [class.clickable]="clickable()"
+            [class.sticky-note]="variant() === 'sticky-note'"
             (click)="onCardClick(slide)"
           >
             @if (slide.image) {

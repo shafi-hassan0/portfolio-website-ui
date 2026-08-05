@@ -29,6 +29,7 @@ import {
 export class Slider {
   slides = input.required<Slide[]>();
   clickable = input(false);
+  variant = input<'default' | 'sticky-note'>('default');
   slideClick = output<Slide>();
 
   private readonly viewport = viewChild.required<ElementRef<HTMLDivElement>>('viewport');

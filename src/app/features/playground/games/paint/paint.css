@@ -1,0 +1,81 @@
+.paint {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.swatches {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(92, 58, 36, 0.25);
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch.active {
+  border-color: #5c3a24;
+  box-shadow: 0 0 0 3px rgba(92, 58, 36, 0.2);
+  transform: scale(1.12);
+}
+
+.paint-canvas {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: 18rem;
+  background: #fff;
+  border: 2px solid #c8996b;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-secondary,
+.btn-primary {
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-secondary {
+  background: #fdf6ec;
+  border: 2px solid #c8996b;
+  color: #5c3a24;
+}
+
+.btn-secondary:hover {
+  background: #f3ead9;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8d5a37, #6f4326);
+  color: white;
+  box-shadow: 0 6px 16px rgba(92, 58, 36, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(92, 58, 36, 0.35);
+}

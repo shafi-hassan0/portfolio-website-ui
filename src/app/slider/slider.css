@@ -142,3 +142,53 @@ mat-card-content p {
 .card-link:hover {
   text-decoration: underline;
 }
+
+mat-card.sticky-note {
+  position: relative;
+  background: #fde68a !important;
+  border: none !important;
+  border-radius: 3px;
+  box-shadow:
+    0 10px 20px rgba(92, 58, 36, 0.25),
+    0 2px 4px rgba(92, 58, 36, 0.15);
+}
+
+mat-card.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.4rem;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+mat-card.sticky-note mat-card-header {
+  justify-content: center;
+  text-align: center;
+}
+
+mat-card.sticky-note mat-card-title {
+  color: #78350f !important;
+  font-family: 'Kalam', cursive !important;
+  font-size: 1.9rem !important;
+  font-weight: 700 !important;
+}
+
+mat-card.sticky-note mat-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+mat-card.sticky-note mat-card-content p {
+  color: #451a03;
+  font-family: 'Kalam', cursive;
+  font-size: 1.4rem;
+  line-height: 1.75;
+}

@@ -1,5 +1,5 @@
 <div class="modal-backdrop" (click)="onBackdropClick()">
-  <div class="modal-card" (click)="$event.stopPropagation()">
+  <div class="modal-card" [class.large]="size() === 'large'" (click)="$event.stopPropagation()">
     <button type="button" class="modal-close" (click)="closed.emit()" aria-label="Close">
       &times;
     </button>
