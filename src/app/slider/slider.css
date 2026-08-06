@@ -102,7 +102,7 @@ mat-card.clickable:hover {
 }
 
 mat-card img {
-  height: 8rem;
+  height: 14rem;
   width: 100%;
   object-fit: contain;
   background: #f3ead9;
