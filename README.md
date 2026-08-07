@@ -2,6 +2,10 @@
 
 Angular frontend for [shafihassan.com](https://shafihassan.com), generated with [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2. Talks to the API in [portfolio-website-api](https://github.com/shafi-hassan0/portfolio-website-api) and is deployed together with it via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra). End-to-end tests live in [portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests).
 
+## CI/CD
+
+Every push to `main` triggers a deploy via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra), which then runs the [UI test suite](https://github.com/shafi-hassan0/portfolio-website-ui-tests) and reports the result back here as a commit status.
+
 ## Development server
 
 To start a local development server, run:
