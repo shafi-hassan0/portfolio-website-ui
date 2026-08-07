@@ -1,63 +1,62 @@
-# portfolio-website-ui
+# Portfolio Frontend
 
-Angular frontend for [shafihassan.com](https://shafihassan.com), generated with [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2. Talks to the API in [portfolio-website-api](https://github.com/shafi-hassan0/portfolio-website-api) and is deployed together with it via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra). End-to-end tests live in [portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests).
+The Angular single-page application behind [shafihassan.com](https://shafihassan.com). Every page — projects, skills, experience, resume, even a small playground of mini-games — is driven by live data from the companion [REST API](https://github.com/shafi-hassan0/portfolio-website-api) rather than hardcoded content.
 
-## CI/CD
+**Live:** [shafihassan.com](https://shafihassan.com)
+**Backend:** [portfolio-website-api](https://github.com/shafi-hassan0/portfolio-website-api)
 
-Every push to `main` triggers a deploy via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra), which then runs the [UI test suite](https://github.com/shafi-hassan0/portfolio-website-ui-tests) and reports the result back here as a commit status.
+## Highlights
 
-## Development server
+- Built with Angular 22, backed entirely by a database-driven API — no page content is hardcoded
+- End-to-end covered by a 200+ test Playwright suite ([portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests)) that cross-checks rendered content against the live API, run across desktop Chrome, WebKit, and mobile Chrome on every deploy
+- Fully automated CI/CD: a push to `main` triggers a deploy via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra), which then runs the UI test suite and waits for the real result before reporting success or failure back as a commit status here
 
-To start a local development server, run:
+---
+
+## For Developers
+
+### Development server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200/`. The app reloads automatically as you edit source files.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Code scaffolding
 
 ```bash
 ng generate component component-name
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+For the full list of schematics (`components`, `directives`, `pipes`, etc.):
 
 ```bash
 ng generate --help
 ```
 
-## Building
-
-To build the project run:
+### Building
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Production build artifacts land in `dist/`.
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Running unit tests
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+### Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+E2E tests live in a separate repo: [portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests), built with Playwright.
 
-```bash
-ng e2e
-```
+### Deployment
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+A push to `main` triggers `.github/workflows/trigger-deploy.yml`, which notifies [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra). Infra rebuilds and redeploys the frontend, then dispatches the [UI test suite](https://github.com/shafi-hassan0/portfolio-website-ui-tests) and waits for it to finish — the result is reported back here as a commit status.
 
-## Additional Resources
+### Additional resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[Angular CLI Overview and Command Reference](https://angular.dev/tools/cli)
