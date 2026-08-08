@@ -54,6 +54,12 @@ ng test
 
 E2E tests live in a separate repo: [portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests), built with Playwright.
 
+### Home page
+
+`src/app/features/home/` renders two entirely different layouts from the same item data, toggled by a `md:` breakpoint rather than a route or component split: a desktop isometric room scene (hand-drawn desk furniture as SVG polygons, `hidden md:flex`) and a mobile icon grid (`md:hidden`). Both are always present in the DOM regardless of viewport — only CSS visibility differs — so each nav item can end up with more than one matching link element on the page.
+
+Item labels aren't always identical to the persistent nav bar's: the home page's own `DeskItem` entries in `home.ts` label the About page's item "About Me" for a friendlier tap target, while the nav bar and most other references say "About". Both are intentional; don't assume they should match.
+
 ### Chat widget
 
 The robot-icon chat widget (`src/app/shared/chat-widget/`) is mounted once in `app.html` so it appears on every page. It's a self-contained Angular component: `chat-widget.ts` holds the message state and talks to the backend via `ChatService` (`src/app/core/services/chat.service.ts`), which posts to `POST /api/chat`. Handles the loading state while waiting on a reply, a friendly message on `429` (rate limited), and a generic error message for anything else.
