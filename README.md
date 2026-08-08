@@ -8,6 +8,7 @@ The Angular single-page application behind [shafihassan.com](https://shafihassan
 ## Highlights
 
 - Built with Angular 22, backed entirely by a database-driven API — no page content is hardcoded
+- A chat widget on every page lets visitors ask an AI assistant about Shafi's background, skills, and projects, backed by the [portfolio REST API](https://github.com/shafi-hassan0/portfolio-website-api)'s `/api/chat` endpoint
 - End-to-end covered by a 200+ test Playwright suite ([portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests)) that cross-checks rendered content against the live API, run across desktop Chrome, WebKit, and mobile Chrome on every deploy
 - Fully automated CI/CD: a push to `main` triggers a deploy via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra), which then runs the UI test suite and waits for the real result before reporting success or failure back as a commit status here
 
@@ -52,6 +53,10 @@ ng test
 ### Running end-to-end tests
 
 E2E tests live in a separate repo: [portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests), built with Playwright.
+
+### Chat widget
+
+The robot-icon chat widget (`src/app/shared/chat-widget/`) is mounted once in `app.html` so it appears on every page. It's a self-contained Angular component: `chat-widget.ts` holds the message state and talks to the backend via `ChatService` (`src/app/core/services/chat.service.ts`), which posts to `POST /api/chat`. Handles the loading state while waiting on a reply, a friendly message on `429` (rate limited), and a generic error message for anything else.
 
 ### Deployment
 
