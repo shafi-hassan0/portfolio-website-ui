@@ -9,7 +9,7 @@ The Angular single-page application behind [shafihassan.com](https://shafihassan
 
 - Built with Angular 22, backed entirely by a database-driven API — no page content is hardcoded
 - A chat widget on every page lets visitors ask an AI assistant about Shafi's background, skills, and projects, backed by the [portfolio REST API](https://github.com/shafi-hassan0/portfolio-website-api)'s `/api/chat` endpoint
-- End-to-end covered by a 200+ test Playwright suite ([portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests)) that cross-checks rendered content against the live API, run across desktop Chrome, WebKit, and mobile Chrome on every deploy
+- End-to-end covered by a 150+ test Playwright suite ([portfolio-website-ui-tests](https://github.com/shafi-hassan0/portfolio-website-ui-tests)) that cross-checks rendered content against the live API, run across desktop Chrome and mobile Chrome on every deploy
 - Fully automated CI/CD: a push to `main` triggers a deploy via [portfolio-website-infra](https://github.com/shafi-hassan0/portfolio-website-infra), which then runs the UI test suite and waits for the real result before reporting success or failure back as a commit status here
 
 ---
