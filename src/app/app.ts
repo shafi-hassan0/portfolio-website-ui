@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { NavBar } from './shared/nav-bar/nav-bar';
+import { ChatWidget } from './shared/chat-widget/chat-widget';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavBar],
+  imports: [RouterOutlet, NavBar, ChatWidget],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
