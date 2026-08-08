@@ -60,6 +60,10 @@ E2E tests live in a separate repo: [portfolio-website-ui-tests](https://github.c
 
 Item labels aren't always identical to the persistent nav bar's: the home page's own `DeskItem` entries in `home.ts` label the About page's item "About Me" for a friendlier tap target, while the nav bar and most other references say "About". Both are intentional; don't assume they should match.
 
+### Nav bar
+
+`app.html` hides `<app-nav-bar />` on the exact home route (`@if (!isHomeRoute())`) — the home page has its own room-scene/icon-grid navigation instead, so the persistent nav bar would be redundant there. Keep this in mind if a test or feature assumes the nav bar is always present; it isn't on `/`.
+
 ### Chat widget
 
 The robot-icon chat widget (`src/app/shared/chat-widget/`) is mounted once in `app.html` so it appears on every page. It's a self-contained Angular component: `chat-widget.ts` holds the message state and talks to the backend via `ChatService` (`src/app/core/services/chat.service.ts`), which posts to `POST /api/chat`. Handles the loading state while waiting on a reply, a friendly message on `429` (rate limited), and a generic error message for anything else.
